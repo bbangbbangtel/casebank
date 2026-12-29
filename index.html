@@ -993,6 +993,9 @@ const FILM_PRICES = {
   ]
 };
 FILM_PRICES.galaxyNote = [...FILM_PRICES.galaxyEtc, ...FILM_PRICES.galaxyS];
+/* 우레탄 필름 가격: 위와 같은 모양으로 넣으면 나타나고, 비어 있으면 문의로 안내합니다. 예) iphone: [['이름', '설명', 금액]] */
+const URETHANE_PRICES = {};
+let filmType = 'glass';
 /* 필름 페이지 기종 버튼: [버튼 이름, MODEL_GROUPS 순번, 가격표, 그 묶음에서 고를 기종] */
 const FILM_SERIES = {
   iphone: [['17 · 18', 0, 'iphone'], ['14 · 15 · 16', 1, 'iphone'], ['13 이하', 2, 'iphone']],
@@ -1003,11 +1006,24 @@ const BRAND_NAME = {iphone: '아이폰', galaxy: '갤럭시', fold: '플립 · �
 const NOT_LISTED = ['전기종 공용'];   // 기종이 아닌 항목
 const ASK_FIRST = ['듀오'];           // 가격 대신 문의로 안내할 기종
 
+function rowsHtml(rows){
+  return '<div class="price-wrap">' + rows.map(([name, desc, won]) =>
+    `<div class="price-row"><div><div class="price-name">${name}</div><div class="price-desc">${desc}</div></div>` +
+    (won ? `<div class="price-val">${won.toLocaleString('ko-KR')}원</div>` : '<div class="price-val ask">매장 문의</div>') + '</div>').join('') + '</div>';
+}
 function priceHtml(brand){
   if(brand === 'fold') return askHtml('플립 · 폴드 필름은');
-  return '<div class="price-wrap">' + FILM_PRICES[brand].map(([name, desc, won]) =>
-    `<div class="price-row"><div><div class="price-name">${name}</div><div class="price-desc">${desc}</div></div>` +
-    (won ? `<div class="price-val">${won.toLocaleString('ko-KR')}원</div>` : '<div class="price-val ask">매장 문의</div>') + '</div>').join('') + '</div>' + (brand === 'galaxyEtc' ? askHtml('지문방지 · 사생활 같은 다른 필름은') : '');
+  const tabs = '<div class="pick series" role="group" aria-label="필름 재질">' + [['glass', '강화유리'], ['urethane', '우레탄']].map(([t, n]) =>
+    `<button type="button" data-type="${t}" aria-pressed="${t === filmType}" onclick="pickType(this)">${n}</button>`).join('') + '</div>';
+  if(filmType === 'urethane') return tabs + (URETHANE_PRICES[brand] ? rowsHtml(URETHANE_PRICES[brand]) : askHtml('우레탄 필름은'));
+  return tabs + rowsHtml(FILM_PRICES[brand]) + (brand === 'galaxyEtc' ? askHtml('지문방지 · 사생활 같은 다른 필름은') : '');
+}
+function pickType(btn){
+  const box = btn.closest('#homePrices, #filmPrices');
+  filmType = btn.dataset.type;
+  pickHome(homeBrand);
+  renderFilm();
+  box.querySelector(`[data-type="${filmType}"]`).focus({preventScroll: true});
 }
 function askHtml(name){
   return `<div class="ask-box"><h3>${name} 기종을 확인하고 안내해 드려요</h3>
@@ -1017,7 +1033,9 @@ function askHtml(name){
 function press(box, attr, value){
   box.querySelectorAll(`[${attr}]`).forEach(b => b.setAttribute('aria-pressed', b.getAttribute(attr) === String(value)));
 }
+let homeBrand = 'iphone';
 function pickHome(brand){
+  homeBrand = brand;
   press(document.getElementById('view-home'), 'data-brand', brand);
   document.getElementById('homePrices').innerHTML = priceHtml(brand);
 }
