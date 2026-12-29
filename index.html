@@ -81,6 +81,7 @@ header{
 .hero{background:linear-gradient(115deg,#2a1608 0%,#3d1f0a 54%,#8a3d0a 100%);color:#fff;padding:64px 0 68px}
 .hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(30px,4vw,44px);font-weight:850;line-height:1.28;letter-spacing:-.035em}
+.hero h1 .nb{white-space:nowrap}
 .hero h1 em{font-style:normal;color:var(--accent-2)}
 .must{
   display:inline-block;margin-top:20px;padding:9px 20px;border-radius:14px;
@@ -279,7 +280,7 @@ footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
   footer{margin-top:64px}
   .dock :is(a,button){font-size:14px}
 }
-@media(max-width:370px){.header-in{gap:10px}.menu-btn{margin-left:0}.brand small{display:none}}
+@media(max-width:370px){.hero h1{font-size:25px}.header-in{gap:10px}.menu-btn{margin-left:0}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -312,7 +313,7 @@ footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
     <div class="hero">
       <div class="wrap hero-in">
         <div>
-        <h1>중고폰부터 케이스·필름·태블릿까지<br><em>케이스뱅크 수완점</em> 한눈에</h1>
+        <h1>중고폰부터 <span class="nb">케이스·필름·태블릿까지</span><br><em>케이스뱅크 수완점</em> 한눈에</h1>
         <div class="must">광주 광산구 수완지구 · 매일 10:00 ~ 22:00</div>
         <p class="lead">정상폰·파손폰 매입, 휴대폰 케이스 착용 확인, 필름 깔끔 부착, 태블릿 용품, 매장에 없는 주문상품까지 편하게 상담하세요.</p>
         <div class="hero-actions">
