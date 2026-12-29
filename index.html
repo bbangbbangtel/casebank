@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>케이스뱅크 수완점 홈페이지</title>
+<title>케이스뱅크 수완점 | 17년 경력 필름 부착 · 케이스 · 중고폰 매입</title>
+<meta name="description" content="광주 수완지구 케이스뱅크. 17년 경력으로 휴대폰 필름을 붙여 드립니다. 필름 부착 10,000원부터, 기종별 케이스, 중고폰·파손폰 매입.">
 <style>
 :root{
   --navy:#2a1608;
@@ -80,20 +81,20 @@ header{
 /* ---------- hero ---------- */
 .hero{background:linear-gradient(115deg,#2a1608 0%,#3d1f0a 54%,#8a3d0a 100%);color:#fff;padding:64px 0 68px}
 .hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(30px,4vw,44px);font-weight:850;line-height:1.28;letter-spacing:-.035em}
-.hero h1 .nb{white-space:nowrap}
+.hero h1{font-size:clamp(50px,8vw,84px);font-weight:900;line-height:1.12;letter-spacing:-.05em}
 .hero h1 em{font-style:normal;color:var(--accent-2)}
 .must{
   display:inline-block;margin-top:20px;padding:9px 20px;border-radius:14px;
   background:var(--accent);color:#fff;font-size:17px;font-weight:800;letter-spacing:-.02em;
 }
-.hero .lead{margin-top:20px;font-size:18px;line-height:1.7;color:#f3dcc9;max-width:560px}
+.hero .lead{margin-top:8px;font-size:18px;line-height:1.7;color:#f3dcc9;max-width:560px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero-note{margin-top:24px;font-size:14.5px;color:#e3bfa0}
-.hero-photos{position:relative;aspect-ratio:1/1.06}
-.hero-photos img{position:absolute;object-fit:cover;border-radius:var(--radius);box-shadow:0 18px 40px rgba(20,9,2,.45)}
-.hero-photos img:first-child{right:0;top:0;width:72%;aspect-ratio:4/5}
-.hero-photos img:last-child{left:0;bottom:0;width:50%;aspect-ratio:1;border:5px solid #5b2a0b}
+.hero .say{margin-top:22px;font-size:clamp(19px,2.2vw,23px);line-height:1.45;font-weight:800;letter-spacing:-.03em;color:#fff}
+.slot{display:flex;justify-content:center}
+.slot img{width:min(370px,100%)}
+.slot:empty{display:none}
+.hero-in:has(.slot:empty){grid-template-columns:1fr}
 
 /* ---------- subpage banner ---------- */
 .sub-hero{background:linear-gradient(115deg,#fff6ef 0%,#fff3e8 55%,#ffdcc0 100%);padding:48px 0 52px}
@@ -124,10 +125,6 @@ section{padding-top:84px}
 .cat-card h3{font-size:22px;line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.03em}
 .cat-card p{flex:1;margin-top:8px;font-size:15.5px;line-height:1.7;color:var(--mute)}
 .cat-go{margin-top:18px;font-size:15.5px;font-weight:700;color:var(--accent)}
-.cat-card.main{background:var(--navy);border-color:var(--navy)}
-.cat-card.main h3{color:#fff}
-.cat-card.main p{color:var(--on-dark)}
-.cat-card.main .cat-go{color:var(--accent-2)}
 
 .card{min-width:0;padding:32px 28px;border-radius:var(--radius);background:var(--bg-soft)}
 .card h3{font-size:20px;line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.02em}
@@ -139,6 +136,22 @@ section{padding-top:84px}
   display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-bottom:20px;
   border-radius:50%;background:var(--accent);color:#fff;font-size:17px;font-weight:800;
 }
+
+.more{display:inline-block;margin-top:26px;font-size:16px;font-weight:700;color:var(--accent)}
+.more:hover{color:var(--accent-dark)}
+
+/* ---------- 17년 경력 ---------- */
+.master{display:grid;grid-template-columns:auto 1fr;gap:52px;align-items:center;padding:48px 52px;border-radius:32px;background:var(--navy);color:var(--on-dark)}
+.years{font-size:16px;font-weight:700}
+.years strong{display:block;font-size:84px;line-height:1.05;font-weight:900;letter-spacing:-.05em;color:var(--accent-2)}
+.master h2{font-size:clamp(24px,3.2vw,31px);line-height:1.35;font-weight:850;letter-spacing:-.035em;color:#fff}
+.master p{margin-top:12px;font-size:16.5px}
+
+/* ---------- 메인: 중고폰 ---------- */
+.used-row{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.used-row .sec-head{margin:0}
+.used-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.used-pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px}
 
 /* ---------- broken gallery ---------- */
 .broken-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 18px}
@@ -235,6 +248,8 @@ footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
   .tab-bar.open .tab-btn.active{background:var(--tint);color:var(--accent)}
   .cat-grid,.grid-3,.price-wrap,.broken-grid{grid-template-columns:1fr 1fr}
   .hero-in{gap:32px}
+  .used-row{grid-template-columns:1fr;gap:28px}
+  .master{gap:32px;padding:40px 32px}
   .store,.store.one{grid-template-columns:1fr;gap:28px;padding:40px 32px}
   .cta-strip{flex-direction:column;align-items:stretch}
   .cta-strip .btn{flex:1}
@@ -249,10 +264,14 @@ footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
   .hero{padding:36px 0 40px}
   .hero-in{grid-template-columns:1fr;gap:30px}
   .hero .lead{font-size:16.5px}
+  .slot{order:-1;justify-content:flex-start}
+  .slot img{width:136px}
+  .master{grid-template-columns:1fr;gap:16px;padding:32px 22px;border-radius:24px}
+  .years strong{font-size:68px}
+  .used-pics{gap:8px}
+  .used-pics img{border-radius:16px}
   .must{font-size:16px;padding:8px 16px}
   .hero-actions .btn,.store .btn{flex:1 1 100%;min-height:52px}
-  .hero-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;aspect-ratio:auto}
-  .hero-photos img:is(:first-child,:last-child){position:static;width:100%;aspect-ratio:1;border:0;border-radius:18px;box-shadow:none}
   .sub-hero{padding:28px 0 36px}
   section{padding-top:60px}
   .sub-hero + section{padding-top:44px}
@@ -280,7 +299,7 @@ footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
   footer{margin-top:64px}
   .dock :is(a,button){font-size:14px}
 }
-@media(max-width:370px){.hero h1{font-size:25px}.header-in{gap:10px}.menu-btn{margin-left:0}.brand small{display:none}}
+@media(max-width:370px){.header-in{gap:10px}.menu-btn{margin-left:0}.brand small{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -289,15 +308,16 @@ footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
 <header>
   <div class="wrap header-in">
     <button class="brand" type="button" onclick="showTab('home')">
+      <!-- 로고 자리: 로고가 나오면 아래 글자 대신 <img> 를 넣습니다 -->
       <span class="brand-dot"></span>
       <span>케이스뱅크</span>
       <small>수완점</small>
     </button>
     <nav class="tab-bar" id="topmenu" aria-label="메뉴">
       <button class="tab-btn active" data-tab="home" onclick="showTab('home')">메인</button>
-      <button class="tab-btn" data-tab="used" onclick="showTab('used')">중고폰</button>
-      <button class="tab-btn" data-tab="case" onclick="showTab('case')">케이스</button>
       <button class="tab-btn" data-tab="film" onclick="showTab('film')">필름</button>
+      <button class="tab-btn" data-tab="case" onclick="showTab('case')">케이스</button>
+      <button class="tab-btn" data-tab="used" onclick="showTab('used')">중고폰</button>
       <button class="tab-btn" data-tab="tablet" onclick="showTab('tablet')">태블릿</button>
       <button class="tab-btn" data-tab="etc" onclick="showTab('etc')">기타</button>
       <button class="tab-btn" data-tab="order" onclick="showTab('order')">주문상품</button>
@@ -313,46 +333,88 @@ footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
     <div class="hero">
       <div class="wrap hero-in">
         <div>
-        <h1>중고폰부터 <span class="nb">케이스·필름·태블릿까지</span><br><em>케이스뱅크 수완점</em> 한눈에</h1>
+        <h1>17년 경력<br><em>필름 부착</em></h1>
         <div class="must">광주 광산구 수완지구 · 매일 10:00 ~ 22:00</div>
-        <p class="lead">정상폰·파손폰 매입, 휴대폰 케이스 착용 확인, 필름 깔끔 부착, 태블릿 용품, 매장에 없는 주문상품까지 편하게 상담하세요.</p>
+        <p class="say">필름만큼은 전국 어디에 내놔도 자신 있습니다.</p>
+        <p class="lead">먼지·기포 걱정 없이 깔끔하게 붙여 드립니다. 휴대폰 케이스와 중고폰 매입도 한자리에서 상담하세요.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="tel:01075535918">010-7553-5918</a>
+          <button class="btn btn-primary" onclick="showTab('film')">필름 가격 보기</button>
           <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">카톡 문의</a>
-          <button class="btn btn-ghost" onclick="showTab('used')">파손폰 매입 사례 보기</button>
+          <a class="btn btn-ghost" href="tel:01075535918">010-7553-5918</a>
         </div>
         <div class="hero-note">광주 광산구 장신로 120 1층 106-1호 · 방문 전 재고·시세 문의 가능</div>
         </div>
-        <div class="hero-photos">
-          <img src="images/broken-5-flip-out.jpg" width="640" height="640" alt="매장에 들어온 외부 유리 파손 Z플립">
-          <img src="images/broken-1-spot.jpg" width="640" height="640" alt="매장에 들어온 화면 흑점 파손폰">
-        </div>
+        <!-- 캐릭터 자리: 이 안에 <img src="images/character.png" alt=""> 를 넣으면 나타납니다 -->
+        <div class="slot" data-label="캐릭터 들어갈 자리"></div>
       </div>
     </div>
 
     <section>
       <div class="wrap">
         <div class="sec-head">
-          <div class="kicker">케이스뱅크 전체 메뉴</div>
-          <h2>필요한 카테고리를 선택하세요</h2>
-          <p>매장에서 직접 보고, 고르고, 확인하고, 주문까지 한 번에 해결할 수 있어요.</p>
+          <div class="kicker">필름 부착</div>
+          <h2>내 폰에 맞는 필름, 가격부터 보세요</h2>
+          <p>기본 투명부터 사생활 보호, 풀커버까지 6단계 정찰 가격입니다.</p>
+        </div>
+        <div class="price-wrap" id="homePrices"></div>
+        <button class="more" onclick="showTab('film')">필름 부착 자세히 보기 →</button>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="kicker">휴대폰 케이스</div>
+          <h2>직접 대보고 고르는 케이스</h2>
+          <p>아이폰·갤럭시·폴더블까지 기종별로 다양한 스타일을 준비해 두고 있습니다.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>투명 · 심플 · 슬림</h3>
+            <p>기기 본연의 색감을 살리는 클리어 젤리·하드·무광 매트 디자인.</p>
+          </div>
+          <div class="card">
+            <h3>맥세이프 · 카드수납</h3>
+            <p>자력 충전이 가능한 맥세이프 호환 케이스와 실용적인 카드 슬롯·범퍼.</p>
+          </div>
+          <div class="card">
+            <h3>폴더블 힌지 보호</h3>
+            <p>Z플립·Z폴드 전용 슬림·링·카드·힌지 보호 일체형 케이스.</p>
+          </div>
+        </div>
+        <div class="cta-strip">
+          <p>내 폰 기종이 있는지 바로 검색해 보세요</p>
+          <div class="actions">
+            <button class="btn btn-call" onclick="showTab('case')">케이스 보기</button>
+            <button class="btn btn-outline" onclick="goModels()">취급기종 검색</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap used-row">
+        <div class="sec-head">
+          <div class="kicker">중고폰 · 파손폰 매입</div>
+          <h2>깨진 폰도 매입합니다</h2>
+          <p>아이폰·갤럭시·Z플립·Z폴드 매입. 깨진 액정, 검은 멍, 잔상, 뒷판 파손폰도 상태 그대로 확인해 대략적인 매입 금액부터 안내합니다.</p>
+          <button class="more" onclick="showTab('used')">매입 사례와 절차 보기 →</button>
+        </div>
+        <div class="used-pics">
+          <img loading="lazy" src="images/broken-3-back.jpg" width="640" height="480" alt="후면 유리 파손 사례">
+          <img loading="lazy" src="images/broken-2-screen.jpg" width="640" height="640" alt="화면 백화 줄감 흑점 파손 사례">
+          <img loading="lazy" src="images/broken-5-flip-out.jpg" width="640" height="640" alt="Z플립 외부 유리 파손 사례">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="kicker">그 밖의 메뉴</div>
+          <h2>이런 것도 도와드려요</h2>
         </div>
         <div class="cat-grid">
-          <button class="cat-card main" onclick="showTab('used')">
-            <h3>중고폰</h3>
-            <p>아이폰·갤럭시·Z플립·Z폴드 매입. 액정 파손·흑점·잔상·뒷판 파손폰까지 실제 사례 확인.</p>
-            <div class="cat-go">자세히 보기 →</div>
-          </button>
-          <button class="cat-card" onclick="showTab('case')">
-            <h3>케이스</h3>
-            <p>투명·심플·범퍼·카드수납·다이어리·맥세이프·폴더블 힌지 보호 케이스까지 기종별 구비.</p>
-            <div class="cat-go">자세히 보기 →</div>
-          </button>
-          <button class="cat-card" onclick="showTab('film')">
-            <h3>필름</h3>
-            <p>일반·고급 투명, 블루라이트, 강화유리, 사생활 보호(프라이버시), 풀커버 6단계 정찰 부착.</p>
-            <div class="cat-go">가격표 보기 →</div>
-          </button>
           <button class="cat-card" onclick="showTab('tablet')">
             <h3>태블릿</h3>
             <p>갤럭시탭·아이패드 보호 케이스, 강화유리, 종이질감 필름 및 대형 화면 부착·주문 상담.</p>
@@ -384,12 +446,12 @@ footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
             <p>케이스 그립감·색감·카메라 보호 높이를 직접 기기에 대보고 고를 수 있어요.</p>
           </div>
           <div class="card">
-            <h3>파손폰도 버리지 않고 상담</h3>
-            <p>깨진 액정, 검은 멍, 잔상, 뒷판 파손폰도 상태 그대로 확인해 대략적인 매입 금액부터 안내합니다.</p>
-          </div>
-          <div class="card">
             <h3>없는 상품도 대신 주문</h3>
             <p>매장에 없는 기종이나 원하는 브랜드 제품도 말씀만 해 주시면 주문해 챙겨 드려요.</p>
+          </div>
+          <div class="card">
+            <h3>파손폰도 버리지 않고 상담</h3>
+            <p>깨진 액정, 검은 멍, 잔상, 뒷판 파손폰도 상태 그대로 확인해 대략적인 매입 금액부터 안내합니다.</p>
           </div>
         </div>
       </div>
@@ -418,7 +480,149 @@ footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
     </section>
   </div>
 
-  <!-- ==================== 2. 중고폰 ==================== -->
+  <!-- ==================== 2. 필름 ==================== -->
+  <div id="view-film" class="page-view">
+    <div class="sub-hero">
+      <div class="wrap">
+        <div class="crumb"><button type="button" onclick="showTab('home')">홈</button> › 필름</div>
+        <h1>먼지·기포 걱정 없이 깔끔하게 부착해 드립니다</h1>
+        <div class="must">필름 부착 경력 17년</div>
+        <p class="lead">정찰 가격표 6단계 기준으로 기종과 용도에 맞는 필름을 추천해 드려요.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="master">
+          <div class="years"><strong>17년</strong>필름 부착 경력</div>
+          <div>
+            <h2>필름만큼은 전국 어디에 내놔도 자신 있습니다</h2>
+            <p>같은 필름도 누가 붙이느냐에 따라 달라집니다. 17년 동안 손에 익힌 대로 깔끔하게 붙여 드립니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="kicker">부착 가격표</div>
+          <h2>필름 종류별 안내</h2>
+        </div>
+        <div class="price-wrap" id="filmPrices">
+          <div class="price-row">
+            <div><div class="price-name">일반 투명 필름</div><div class="price-desc">기본적인 스크래치 보호</div></div>
+            <div class="price-val">10,000원</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">고급 투명 필름</div><div class="price-desc">선명한 화질과 부드러운 터치감</div></div>
+            <div class="price-val">15,000원</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">블루라이트 차단 필름</div><div class="price-desc">장시간 사용 시 눈 피로 완화</div></div>
+            <div class="price-val">18,000원</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">강화유리 필름</div><div class="price-desc">충격과 긁힘에 강한 유리 타입</div></div>
+            <div class="price-val">20,000원</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">사생활 보호 (프라이버시)</div><div class="price-desc">옆에서 화면이 보이지 않는 시야각 차단</div></div>
+            <div class="price-val">25,000원</div>
+          </div>
+          <div class="price-row">
+            <div><div class="price-name">프리미엄 · 풀커버 필름</div><div class="price-desc">엣지·폴더블·고난도 기종 맞춤 부착</div></div>
+            <div class="price-val">30,000원</div>
+          </div>
+        </div>
+        <div class="note">※ 기종(일반 바형 / 엣지 / 폴더블 등)과 재고에 따라 적용 가능한 필름이 다를 수 있으니 방문 전 기종을 알려 주시면 정확히 안내해 드립니다.</div>
+        <div class="cta-strip">
+          <p>지금 쓰시는 기종에 맞는 필름 재고 바로 확인하세요.</p>
+          <div class="actions">
+            <button class="btn btn-outline" onclick="goModels()">취급기종 검색 →</button>
+            <a class="btn btn-call" href="tel:01075535918">전화 문의</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">카톡 문의</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 3. 케이스 ==================== -->
+  <div id="view-case" class="page-view">
+    <div class="sub-hero">
+      <div class="wrap">
+        <div class="crumb"><button type="button" onclick="showTab('home')">홈</button> › 케이스</div>
+        <h1>내 폰에 딱 맞는 케이스를 직접 대보고 고르세요</h1>
+        <div class="must">휴대폰 케이스</div>
+        <p class="lead">아이폰·갤럭시·폴더블까지 기종별로 다양한 스타일을 준비해 두고 있습니다.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="kicker">취급 스타일</div>
+          <h2>매장에서 만나보실 수 있는 케이스</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card line">
+            <h3>투명 · 심플 · 슬림</h3>
+            <p>기기 본연의 색감을 살리는 클리어 젤리·하드·무광 매트 디자인.</p>
+            <div class="tag-row"><span class="tag">변색 방지</span><span class="tag">가벼운 그립</span></div>
+          </div>
+          <div class="card line">
+            <h3>맥세이프 · 카드수납</h3>
+            <p>자력 충전이 가능한 맥세이프 호환 케이스와 실용적인 카드 슬롯·범퍼.</p>
+            <div class="tag-row"><span class="tag">카드 1~2장</span><span class="tag">충격 보호</span></div>
+          </div>
+          <div class="card line">
+            <h3>다이어리 · 지갑형</h3>
+            <p>화면과 카드를 함께 보호하는 가죽·패브릭 느낌의 플립 다이어리 케이스.</p>
+            <div class="tag-row"><span class="tag">전면 보호</span><span class="tag">거치 기능</span></div>
+          </div>
+          <div class="card line">
+            <h3>폴더블 힌지 보호</h3>
+            <p>Z플립·Z폴드 전용 슬림·링·카드·힌지 보호 일체형 케이스.</p>
+            <div class="tag-row"><span class="tag">힌지 보호</span><span class="tag">전용 설계</span></div>
+          </div>
+          <div class="card line">
+            <h3>충격방지 범퍼</h3>
+            <p>모서리 에어쿠션과 카메라 테두리를 도톰하게 설계한 보호력 중심 모델.</p>
+            <div class="tag-row"><span class="tag">낙하 보호</span><span class="tag">단단한 마감</span></div>
+          </div>
+          <div class="card line">
+            <h3>구형 · 희소 기종 주문</h3>
+            <p>보급형·구형 기종은 재고 확인 후 없는 경우 바로 주문해 드립니다.</p>
+            <div class="tag-row"><span class="tag">기종 확인</span><span class="tag">주문 가능</span></div>
+          </div>
+        </div>
+        <div class="cta-strip">
+          <p>찾으시는 기종·스타일 재고가 있는지 방문 전 확인해 드려요.</p>
+          <div class="actions">
+            <a class="btn btn-call" href="tel:01075535918">재고 문의</a>
+            <button class="btn btn-outline" onclick="showTab('order')">없는 기종 주문 안내 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="models-section">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="kicker">케이스뱅크 취급기종</div>
+          <h2>내 폰 기종이 있는지 바로 검색해 보세요</h2>
+          <p>매장 기준 아이폰·갤럭시 S/노트·폴더블·A시리즈·키즈폰까지 폭넓게 취급합니다. 목록에 없는 기종도 주문상품으로 주문 가능해요.</p>
+        </div>
+        <input id="modelSearch" class="model-search" type="search" placeholder="예: 17, S25, 울트라, 플립7, 폴드, A36, 퀀텀, 키즈" oninput="filterModels(this.value)">
+        <div id="modelGroups"></div>
+        <div id="modelEmpty" class="model-empty">검색된 기종이 없어요. <strong>주문상품</strong> 탭에서 없는 기종도 주문 요청하실 수 있어요!</div>
+        <div class="note">※ 매장 기종표(아이폰·갤럭시 전 시리즈 + 전기종 공용 액세서리) 기준이며, 모델별 실제 재고·색상은 방문 전 전화나 카톡으로 확인해 주시면 가장 빠릅니다.</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== 4. 중고폰 ==================== -->
   <div id="view-used" class="page-view">
     <div class="sub-hero">
       <div class="wrap">
@@ -539,136 +743,6 @@ footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
             <summary>구성품(박스·충전기)이 없어도 되나요?</summary>
             <div class="faq-a">네, 본체만 가져오셔도 매입 상담 가능합니다.</div>
           </details>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ==================== 3. 케이스 ==================== -->
-  <div id="view-case" class="page-view">
-    <div class="sub-hero">
-      <div class="wrap">
-        <div class="crumb"><button type="button" onclick="showTab('home')">홈</button> › 케이스</div>
-        <h1>내 폰에 딱 맞는 케이스를 직접 대보고 고르세요</h1>
-        <div class="must">휴대폰 케이스</div>
-        <p class="lead">아이폰·갤럭시·폴더블까지 기종별로 다양한 스타일을 준비해 두고 있습니다.</p>
-      </div>
-    </div>
-
-    <section>
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="kicker">취급 스타일</div>
-          <h2>매장에서 만나보실 수 있는 케이스</h2>
-        </div>
-        <div class="grid-3">
-          <div class="card line">
-            <h3>투명 · 심플 · 슬림</h3>
-            <p>기기 본연의 색감을 살리는 클리어 젤리·하드·무광 매트 디자인.</p>
-            <div class="tag-row"><span class="tag">변색 방지</span><span class="tag">가벼운 그립</span></div>
-          </div>
-          <div class="card line">
-            <h3>맥세이프 · 카드수납</h3>
-            <p>자력 충전이 가능한 맥세이프 호환 케이스와 실용적인 카드 슬롯·범퍼.</p>
-            <div class="tag-row"><span class="tag">카드 1~2장</span><span class="tag">충격 보호</span></div>
-          </div>
-          <div class="card line">
-            <h3>다이어리 · 지갑형</h3>
-            <p>화면과 카드를 함께 보호하는 가죽·패브릭 느낌의 플립 다이어리 케이스.</p>
-            <div class="tag-row"><span class="tag">전면 보호</span><span class="tag">거치 기능</span></div>
-          </div>
-          <div class="card line">
-            <h3>폴더블 힌지 보호</h3>
-            <p>Z플립·Z폴드 전용 슬림·링·카드·힌지 보호 일체형 케이스.</p>
-            <div class="tag-row"><span class="tag">힌지 보호</span><span class="tag">전용 설계</span></div>
-          </div>
-          <div class="card line">
-            <h3>충격방지 범퍼</h3>
-            <p>모서리 에어쿠션과 카메라 테두리를 도톰하게 설계한 보호력 중심 모델.</p>
-            <div class="tag-row"><span class="tag">낙하 보호</span><span class="tag">단단한 마감</span></div>
-          </div>
-          <div class="card line">
-            <h3>구형 · 희소 기종 주문</h3>
-            <p>보급형·구형 기종은 재고 확인 후 없는 경우 바로 주문해 드립니다.</p>
-            <div class="tag-row"><span class="tag">기종 확인</span><span class="tag">주문 가능</span></div>
-          </div>
-        </div>
-        <div class="cta-strip">
-          <p>찾으시는 기종·스타일 재고가 있는지 방문 전 확인해 드려요.</p>
-          <div class="actions">
-            <a class="btn btn-call" href="tel:01075535918">재고 문의</a>
-            <button class="btn btn-outline" onclick="showTab('order')">없는 기종 주문 안내 →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="models-section">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="kicker">케이스뱅크 취급기종</div>
-          <h2>내 폰 기종이 있는지 바로 검색해 보세요</h2>
-          <p>매장 기준 아이폰·갤럭시 S/노트·폴더블·A시리즈·키즈폰까지 폭넓게 취급합니다. 목록에 없는 기종도 주문상품으로 주문 가능해요.</p>
-        </div>
-        <input id="modelSearch" class="model-search" type="search" placeholder="예: 17, S25, 울트라, 플립7, 폴드, A36, 퀀텀, 키즈" oninput="filterModels(this.value)">
-        <div id="modelGroups"></div>
-        <div id="modelEmpty" class="model-empty">검색된 기종이 없어요. <strong>주문상품</strong> 탭에서 없는 기종도 주문 요청하실 수 있어요!</div>
-        <div class="note">※ 매장 기종표(아이폰·갤럭시 전 시리즈 + 전기종 공용 액세서리) 기준이며, 모델별 실제 재고·색상은 방문 전 전화나 카톡으로 확인해 주시면 가장 빠릅니다.</div>
-      </div>
-    </section>
-  </div>
-
-  <!-- ==================== 4. 필름 ==================== -->
-  <div id="view-film" class="page-view">
-    <div class="sub-hero">
-      <div class="wrap">
-        <div class="crumb"><button type="button" onclick="showTab('home')">홈</button> › 필름</div>
-        <h1>먼지·기포 걱정 없이 깔끔하게 부착해 드립니다</h1>
-        <div class="must">필름 부착</div>
-        <p class="lead">정찰 가격표 6단계 기준으로 기종과 용도에 맞는 필름을 추천해 드려요.</p>
-      </div>
-    </div>
-
-    <section>
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="kicker">부착 가격표</div>
-          <h2>필름 종류별 안내</h2>
-        </div>
-        <div class="price-wrap">
-          <div class="price-row">
-            <div><div class="price-name">일반 투명 필름</div><div class="price-desc">기본적인 스크래치 보호</div></div>
-            <div class="price-val">10,000원</div>
-          </div>
-          <div class="price-row">
-            <div><div class="price-name">고급 투명 필름</div><div class="price-desc">선명한 화질과 부드러운 터치감</div></div>
-            <div class="price-val">15,000원</div>
-          </div>
-          <div class="price-row">
-            <div><div class="price-name">블루라이트 차단 필름</div><div class="price-desc">장시간 사용 시 눈 피로 완화</div></div>
-            <div class="price-val">18,000원</div>
-          </div>
-          <div class="price-row">
-            <div><div class="price-name">강화유리 필름</div><div class="price-desc">충격과 긁힘에 강한 유리 타입</div></div>
-            <div class="price-val">20,000원</div>
-          </div>
-          <div class="price-row">
-            <div><div class="price-name">사생활 보호 (프라이버시)</div><div class="price-desc">옆에서 화면이 보이지 않는 시야각 차단</div></div>
-            <div class="price-val">25,000원</div>
-          </div>
-          <div class="price-row">
-            <div><div class="price-name">프리미엄 · 풀커버 필름</div><div class="price-desc">엣지·폴더블·고난도 기종 맞춤 부착</div></div>
-            <div class="price-val">30,000원</div>
-          </div>
-        </div>
-        <div class="note">※ 기종(일반 바형 / 엣지 / 폴더블 등)과 재고에 따라 적용 가능한 필름이 다를 수 있으니 방문 전 기종을 알려 주시면 정확히 안내해 드립니다.</div>
-        <div class="cta-strip">
-          <p>지금 쓰시는 기종에 맞는 필름 재고 바로 확인하세요.</p>
-          <div class="actions">
-            <button class="btn btn-outline" onclick="goModels()">취급기종 검색 →</button>
-            <a class="btn btn-call" href="tel:01075535918">전화 문의</a>
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">카톡 문의</a>
-          </div>
         </div>
       </div>
     </section>
@@ -811,13 +885,13 @@ footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
       광주 광산구 장신로 120 1층 106-1호 · 매일 10:00 ~ 22:00<br>
       문의: 010-7553-5918 · 카카오톡 채널: 케이스뱅크
     </div>
-    <div>중고폰 · 케이스 · 필름 · 태블릿 · 기타 · 주문상품</div>
+    <div>필름 · 케이스 · 중고폰 · 태블릿 · 기타 · 주문상품</div>
   </div>
 </footer>
 
 <nav class="dock" aria-label="빠른 상담">
   <a href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">카톡 문의</a>
-  <button type="button" onclick="showTab('used')">중고폰 매입</button>
+  <button type="button" onclick="showTab('film')">필름 가격</button>
   <a class="primary" href="tel:01075535918">전화 상담</a>
 </nav>
 
@@ -901,7 +975,7 @@ document.addEventListener('click', e => {
   if(!e.target.closest('header')) toggleMenu(false);
 });
 
-const TABS = ['home','used','case','film','tablet','etc','order'];
+const TABS = ['home','film','case','used','tablet','etc','order'];
 function showTab(name){
   if(!TABS.includes(name)) name = 'home';
   document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
@@ -919,6 +993,7 @@ function showTab(name){
 }
 window.addEventListener('DOMContentLoaded', () => {
   renderModels('');
+  document.getElementById('homePrices').innerHTML = document.getElementById('filmPrices').innerHTML;
   const h = location.hash.replace('#','');
   if(TABS.includes(h)) showTab(h);
 });
