@@ -13,284 +13,286 @@
   --line:#f0e2d6;
   --bg:#ffffff;
   --bg-soft:#fff6ef;
+  --tint:#fff3e8;
   --accent:#c2410c;
+  --accent-dark:#a3360a;
   --accent-2:#ffb37a;
   --orange:#f37021;
-  --orange-deep:#c2410c;
-  --radius:16px;
+  --on-dark:#e6cdb8;
+  --radius:24px;
+  --shadow:0 18px 44px rgba(42,22,8,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
 body{
-  font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  font-family:Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  color:var(--ink);background:var(--bg);font-size:17px;line-height:1.75;letter-spacing:-.01em;
+  word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
 }
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{display:block;max-width:100%;height:auto}
+h1,h2{text-wrap:balance}
+button{font:inherit;letter-spacing:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:is(a,button,summary,input):focus-visible{outline:3px solid var(--accent-2);outline-offset:3px}
 
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
-/* ---------- header & tabs ---------- */
+/* ---------- header ---------- */
 header{
-  position:sticky;top:0;z-index:50;
-  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
 }
-.header-top{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  min-height:60px;padding:10px 0 6px;
-}
-.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;letter-spacing:-.02em;color:var(--navy);cursor:pointer}
-.brand-dot{width:10px;height:10px;border-radius:50%;background:var(--orange);display:inline-block;flex-shrink:0}
-.brand small{font-weight:600;color:var(--mute);font-size:12.5px}
+.header-in{position:relative;display:flex;align-items:center;gap:34px;height:68px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:22px;letter-spacing:-.04em;color:var(--navy);white-space:nowrap}
+.brand-dot{width:12px;height:12px;border-radius:50%;background:var(--orange);flex:none}
+.brand small{font-weight:600;color:var(--mute);font-size:14px;letter-spacing:-.02em}
+.tab-bar{display:flex;gap:26px}
+.tab-btn{padding:6px 0;font-size:15.5px;font-weight:600;color:var(--mute);white-space:nowrap;transition:color .15s}
+.tab-btn:hover{color:var(--accent)}
+.tab-btn.active{color:var(--accent);font-weight:800}
 .head-cta{
-  background:var(--orange-deep);color:#fff;font-weight:800;font-size:13px;
-  padding:9px 14px;border-radius:999px;white-space:nowrap;min-height:38px;display:inline-flex;align-items:center;
+  margin-left:auto;background:var(--accent);color:#fff;font-weight:700;font-size:15px;line-height:1.75;
+  padding:9px 22px;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(194,65,12,.26);transition:background .15s;
 }
-.head-cta:active{transform:scale(.97)}
-
-.tab-bar{
-  display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;
-}
-.tab-bar::-webkit-scrollbar{display:none}
-.tab-btn{
-  flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:999px;
-  font-size:13.5px;font-weight:700;color:var(--mute);
-  background:#fff;border:1px solid var(--line);transition:.15s ease;white-space:nowrap;
-}
-.tab-btn:hover{border-color:#e5c5ad;color:var(--navy)}
-.tab-btn.active{
-  background:var(--navy);border-color:var(--navy);color:#fff;
-}
+.head-cta:hover{background:var(--accent-dark)}
+.menu-btn{display:none}
 
 /* ---------- view switching ---------- */
 .page-view{display:none}
-.page-view.active{display:block;animation:fadeIn .18s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.page-view.active{display:block}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 28px;border-radius:999px;font-weight:700;font-size:16.5px;white-space:nowrap;
+  border:1.5px solid transparent;transition:transform .15s,background .15s,border-color .15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-call{background:var(--accent);color:#fff}
+.btn-call:hover{background:var(--accent-dark)}
+.btn-kakao{background:#fee500;color:#191919}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:#fff}
+.btn-outline{background:#fff;color:var(--accent);border-color:var(--accent)}
 
 /* ---------- hero ---------- */
-.hero{
-  background:linear-gradient(155deg,#2a1608 0%,#3d1f0a 54%,#8a3d0a 100%);
-  color:#fff;padding:48px 0 54px;position:relative;overflow:hidden;
-}
-.hero::after{
-  content:"";position:absolute;right:-120px;top:-90px;width:440px;height:440px;
-  border-radius:50%;background:radial-gradient(circle,rgba(243,112,33,.4),transparent 68%);
-  pointer-events:none;
-}
-.hero-inner{position:relative;z-index:1;max-width:740px}
-.hero-badge{
-  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;
-  color:#ffd7b5;background:rgba(243,112,33,.2);border:1px solid rgba(255,179,122,.4);
-  padding:6px 13px;border-radius:999px;margin-bottom:16px;
-}
-.hero h1{font-size:clamp(26px,4.5vw,40px);font-weight:900;line-height:1.24;letter-spacing:-.03em}
+.hero{background:linear-gradient(115deg,#2a1608 0%,#3d1f0a 54%,#8a3d0a 100%);color:#fff;padding:64px 0 68px}
+.hero-in{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(30px,4vw,44px);font-weight:850;line-height:1.28;letter-spacing:-.035em}
 .hero h1 em{font-style:normal;color:var(--accent-2)}
-.hero p.lead{margin-top:14px;font-size:clamp(14.5px,2vw,17px);color:#f3dcc9;max-width:620px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.hero-note{margin-top:16px;font-size:13px;color:#e3bfa0}
-
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  min-height:46px;padding:0 18px;border-radius:12px;font-weight:800;font-size:14.5px;
-  transition:transform .12s ease;white-space:nowrap;
+.must{
+  display:inline-block;margin-top:20px;padding:9px 20px;border-radius:14px;
+  background:var(--accent);color:#fff;font-size:17px;font-weight:800;letter-spacing:-.02em;
 }
-.btn:active{transform:scale(.97)}
-.btn-primary{background:var(--orange);color:#fff}
-.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)}
-.btn-call{background:var(--orange-deep);color:#fff}
-.btn-kakao{background:#fee500;color:#191919}
-.btn-outline{background:#fff;color:var(--navy);border:1.5px solid #e4cbb6}
+.hero .lead{margin-top:20px;font-size:18px;line-height:1.7;color:#f3dcc9;max-width:560px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-note{margin-top:24px;font-size:14.5px;color:#e3bfa0}
+.hero-photos{position:relative;aspect-ratio:1/1.06}
+.hero-photos img{position:absolute;object-fit:cover;border-radius:var(--radius);box-shadow:0 18px 40px rgba(20,9,2,.45)}
+.hero-photos img:first-child{right:0;top:0;width:72%;aspect-ratio:4/5}
+.hero-photos img:last-child{left:0;bottom:0;width:50%;aspect-ratio:1;border:5px solid #5b2a0b}
 
 /* ---------- subpage banner ---------- */
-.sub-hero{
-  background:var(--bg-soft);border-bottom:1px solid var(--line);
-  padding:32px 0 28px;
-}
-.sub-hero .kicker{font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:6px}
-.sub-hero h1{font-size:clamp(24px,3.6vw,32px);font-weight:900;color:var(--navy);letter-spacing:-.03em}
-.sub-hero p{margin-top:8px;font-size:14.5px;color:var(--mute);max-width:640px}
+.sub-hero{background:linear-gradient(115deg,#fff6ef 0%,#fff3e8 55%,#ffdcc0 100%);padding:48px 0 52px}
+.crumb{font-size:15px;color:var(--mute)}
+.crumb button:hover{color:var(--accent)}
+.sub-hero h1{margin-top:10px;max-width:760px;font-size:clamp(30px,4.2vw,44px);line-height:1.25;font-weight:850;color:var(--navy);letter-spacing:-.035em}
+.sub-hero .must{background:var(--navy);margin-top:16px}
+.sub-hero p.lead{margin-top:16px;max-width:600px;font-size:17px;color:var(--mute)}
 
 /* ---------- sections ---------- */
-section{padding:44px 0}
-section.soft{background:var(--bg-soft)}
-.sec-head{margin-bottom:22px}
-.sec-head .kicker{font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:5px}
-.sec-head h2{font-size:clamp(21px,3vw,28px);font-weight:900;color:var(--navy);letter-spacing:-.03em}
-.sec-head p{margin-top:6px;font-size:14.5px;color:var(--mute)}
-
-/* ---------- category hub grid ---------- */
-.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.cat-card{
-  background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);
-  padding:22px 20px;text-align:left;display:flex;flex-direction:column;gap:8px;
-  transition:.15s ease;min-width:0;cursor:pointer;
-}
-.cat-card:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 8px 20px rgba(42,22,8,.06)}
-.cat-card:active{transform:scale(.98)}
-.cat-icon{font-size:28px;line-height:1}
-.cat-card h3{font-size:18px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
-.cat-card p{font-size:13.5px;color:var(--mute);line-height:1.5;flex:1}
-.cat-go{font-size:13px;font-weight:800;color:var(--accent);margin-top:4px}
+section{padding-top:84px}
+.sub-hero + section{padding-top:60px}
+.sec-head{max-width:660px;margin-bottom:36px}
+.kicker{font-size:14px;font-weight:800;color:var(--accent)}
+.sec-head h2{margin-top:8px;font-size:clamp(27px,4vw,37px);line-height:1.3;font-weight:850;color:var(--navy);letter-spacing:-.035em}
+.sec-head p{margin-top:12px;font-size:16.5px;color:var(--mute)}
+#models-section{scroll-margin-top:0}
 
 /* ---------- grids & cards ---------- */
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.card{
+.cat-grid,.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.cat-card{
+  display:flex;flex-direction:column;text-align:left;min-width:0;padding:30px 28px;
   background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px;min-width:0;
+  transition:border-color .15s,box-shadow .15s,transform .15s;
 }
-.card h3{font-size:16.5px;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin-bottom:6px}
-.card p{font-size:13.8px;color:var(--mute);line-height:1.55}
-.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tag{
-  font-size:12px;font-weight:700;color:var(--accent);background:#fff3e8;
-  border:1px solid #f6d5b8;padding:4px 10px;border-radius:999px;
+.cat-card:hover{border-color:#e5c5ad;box-shadow:var(--shadow);transform:translateY(-2px)}
+.cat-card h3{font-size:22px;line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.cat-card p{flex:1;margin-top:8px;font-size:15.5px;line-height:1.7;color:var(--mute)}
+.cat-go{margin-top:18px;font-size:15.5px;font-weight:700;color:var(--accent)}
+.cat-card.main{background:var(--navy);border-color:var(--navy)}
+.cat-card.main h3{color:#fff}
+.cat-card.main p{color:var(--on-dark)}
+.cat-card.main .cat-go{color:var(--accent-2)}
+
+.card{min-width:0;padding:32px 28px;border-radius:var(--radius);background:var(--bg-soft)}
+.card h3{font-size:20px;line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.card p{margin-top:8px;font-size:15.5px;line-height:1.7;color:var(--mute)}
+.card.line{background:#fff;border:1px solid var(--line)}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.tag{padding:3px 12px;border-radius:999px;background:var(--tint);color:var(--accent);font-size:13.5px;font-weight:800}
+.step-num{
+  display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-bottom:20px;
+  border-radius:50%;background:var(--accent);color:#fff;font-size:17px;font-weight:800;
 }
 
 /* ---------- broken gallery ---------- */
-.broken-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.broken-card{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;min-width:0;display:flex;flex-direction:column;
-}
-.broken-card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#f5ede6}
-.broken-card .b-body{padding:14px 16px}
-.broken-card h3{font-size:15px;font-weight:800;color:var(--navy)}
-.broken-card p{margin-top:4px;font-size:13px;color:var(--mute);line-height:1.5}
+.broken-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 18px}
+.broken-card{min-width:0}
+.broken-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--radius);background:var(--bg-soft)}
+.b-body{padding:14px 4px 0}
+.broken-card h3{font-size:19px;line-height:1.4;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.broken-card p{margin-top:2px;font-size:15.5px;line-height:1.55;color:var(--mute)}
 
-/* ---------- steps ---------- */
-.step-num{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:28px;height:28px;border-radius:50%;background:var(--orange-deep);
-  color:#fff;font-size:13px;font-weight:800;margin-bottom:10px;
-}
-
-/* ---------- price table ---------- */
-.price-wrap{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  overflow:hidden;
-}
-.price-row{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:15px 18px;border-bottom:1px solid var(--line);
-}
-.price-row:last-child{border-bottom:none}
-.price-name{font-weight:800;font-size:15px;color:var(--navy)}
-.price-desc{font-size:13px;color:var(--mute);margin-top:2px}
-.price-val{font-size:17px;font-weight:900;color:var(--accent);white-space:nowrap}
+/* ---------- price ---------- */
+.price-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price-row{display:flex;flex-direction:column;padding:30px 28px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.price-name{font-size:18px;line-height:1.45;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.price-desc{margin-top:4px;font-size:15px;line-height:1.6;color:var(--mute)}
+.price-val{margin-top:auto;padding-top:20px;font-size:32px;line-height:1.3;font-weight:900;color:var(--accent);letter-spacing:-.03em;white-space:nowrap}
 
 /* ---------- faq ---------- */
-.faq-list{display:flex;flex-direction:column;gap:10px}
-details.faq{
-  background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 18px;
-}
-details.faq summary{
-  list-style:none;cursor:pointer;padding:16px 0;font-weight:800;font-size:15px;color:var(--navy);
-  display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;
-}
+.faq-list{display:grid;gap:10px}
+details.faq{border:1px solid var(--line);border-radius:18px;background:#fff}
+details.faq[open]{border-color:#f6d5b8}
+details.faq summary{position:relative;padding:18px 54px 18px 22px;font-size:17px;line-height:1.45;font-weight:700;color:var(--navy);cursor:pointer;list-style:none}
 details.faq summary::-webkit-details-marker{display:none}
-details.faq summary::after{content:"+";font-size:20px;color:var(--accent);font-weight:700;flex-shrink:0}
-details.faq[open] summary::after{content:"−"}
-details.faq .faq-a{padding:0 0 16px;font-size:14px;color:var(--mute);line-height:1.6}
+details.faq summary::after{
+  content:"";position:absolute;right:25px;top:50%;width:9px;height:9px;margin-top:-8px;
+  border:solid var(--accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);
+}
+details.faq[open] summary::after{margin-top:-2px;transform:rotate(225deg)}
+.faq-a{padding:0 22px 20px;font-size:16px;color:var(--mute)}
 
-/* ---------- info box & cta strip ---------- */
+/* ---------- contact bar & store panel ---------- */
 .cta-strip{
-  margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:36px;
+  padding:28px 30px;border-radius:var(--radius);background:var(--tint);
 }
-.cta-strip p{font-size:14.5px;font-weight:800;color:var(--navy)}
-.cta-strip .actions{display:flex;flex-wrap:wrap;gap:8px}
-
-.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.info-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
-.info-item .label{font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:4px}
-.info-item .val{font-size:15.5px;font-weight:800;color:var(--navy)}
-.info-item .sub{font-size:13px;color:var(--mute);margin-top:4px}
-
-.cta-dark{
-  background:linear-gradient(155deg,#2a1608,#5b2a0b);color:#fff;
-  border-radius:20px;padding:28px 24px;display:flex;flex-wrap:wrap;
-  align-items:center;justify-content:space-between;gap:16px;
+.cta-strip p{font-size:19px;line-height:1.45;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.cta-strip .actions{display:flex;flex:none;gap:10px}
+.cta-strip .btn{padding:12px 22px;font-size:16px}
+.store{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;
+  padding:52px;border-radius:32px;background:var(--navy);color:var(--on-dark);
 }
-.cta-dark h2{font-size:21px;font-weight:900;letter-spacing:-.02em}
-.cta-dark p{color:#e6cdb8;font-size:14px;margin-top:4px}
-.cta-dark .actions{display:flex;flex-wrap:wrap;gap:8px}
-
-.note{
-  margin-top:12px;font-size:12.8px;color:var(--mute);
-  background:#fffaf5;border:1px solid var(--line);border-radius:12px;padding:12px 14px;
-}
+.store.one{grid-template-columns:1fr auto}
+.store .kicker{color:var(--accent-2)}
+.store h2{font-size:clamp(25px,3.4vw,32px);line-height:1.35;font-weight:850;letter-spacing:-.035em;color:#fff}
+.store .kicker + h2{margin-top:6px}
+.store p{margin-top:12px;font-size:16.5px}
+.store .actions{display:flex;flex-wrap:wrap;gap:10px}
+.store:not(.one) .actions{margin-top:26px}
+.store dl>div{display:flex;gap:14px;padding:8px 0;font-size:16px}
+.store dt{flex:none;width:68px;white-space:nowrap;font-weight:700;color:#fff}
+.store dd small{display:block;font-size:14.5px}
+.note{margin-top:20px;padding:18px 22px;border-radius:18px;background:var(--bg-soft);font-size:15.5px;color:var(--mute)}
 
 /* ---------- model finder ---------- */
 .model-search{
-  width:100%;min-height:46px;padding:0 16px;border-radius:12px;
-  border:1.5px solid #e4cbb6;background:#fff;font-size:15px;color:var(--ink);
-  margin-bottom:14px;outline:none;font-family:inherit;
+  width:100%;height:58px;padding:0 24px;margin-bottom:18px;border-radius:999px;border:1.5px solid #e4cbb6;
+  background:#fff;font:inherit;font-size:16.5px;color:var(--ink);
 }
-.model-search:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(243,112,33,.14)}
-.model-group{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px 18px;margin-bottom:12px;
-}
-.model-group-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line);
-}
-.model-group-head h3{font-size:15.5px;font-weight:900;color:var(--navy)}
-.model-group-head span{font-size:12px;font-weight:700;color:var(--accent)}
-.model-chips{display:flex;flex-wrap:wrap;gap:7px}
-.model-chip{
-  font-size:13px;font-weight:700;color:var(--navy);
-  background:var(--bg-soft);border:1px solid var(--line);
-  padding:6px 11px;border-radius:999px;line-height:1.25;
-}
-.model-chip.hit{background:var(--orange);border-color:var(--orange);color:#fff}
-.model-empty{
-  text-align:center;padding:24px 16px;background:#fff;border:1px solid var(--line);
-  border-radius:var(--radius);color:var(--mute);font-size:14px;display:none;
-}
+.model-search:focus{border-color:var(--orange);outline:3px solid rgba(243,112,33,.16);outline-offset:0}
+#modelGroups{display:grid;gap:12px}
+.model-group{padding:24px 26px;border:1px solid var(--line);border-radius:var(--radius)}
+.model-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.model-group-head h3{font-size:18px;line-height:1.45;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.model-group-head span{flex:none;font-size:14px;font-weight:700;color:var(--accent)}
+.model-chips{display:flex;flex-wrap:wrap;gap:8px}
+.model-chip{padding:5px 14px;border-radius:999px;background:var(--bg-soft);font-size:15px;font-weight:700;color:var(--navy)}
+.model-chip.hit{background:var(--accent);color:#fff}
+.model-empty{display:none;padding:28px 22px;border-radius:var(--radius);background:var(--bg-soft);color:var(--mute);text-align:center}
 
-/* ---------- footer ---------- */
-footer{
-  background:#241309;color:#c9b29f;
-  padding:32px 0 calc(32px + env(safe-area-inset-bottom));font-size:13px;
-}
-footer strong{color:#fff}
+/* ---------- footer & dock ---------- */
+footer{margin-top:96px;padding:40px 0 calc(116px + env(safe-area-inset-bottom));background:#241309;color:#c9b29f;font-size:14.5px;line-height:1.8}
+footer strong{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.03em}
 .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}
+.dock{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;
+  display:flex;gap:4px;width:min(520px,calc(100% - 28px));padding:6px;border-radius:999px;
+  background:rgba(61,31,10,.95);box-shadow:0 18px 40px rgba(42,22,8,.35),0 0 0 1px rgba(255,179,122,.18);
+}
+.dock :is(a,button){flex:1;padding:11px 4px;border-radius:999px;text-align:center;font-size:15px;font-weight:700;color:#f3dcc9;white-space:nowrap}
+.dock .primary{background:var(--accent);color:#fff}
 
 /* ---------- responsive ---------- */
-@media(max-width:860px){
-  .cat-grid,.grid-3,.grid-4,.broken-grid{grid-template-columns:1fr 1fr}
+@media(max-width:960px){
+  .tab-bar{display:none}
+  .menu-btn{
+    display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin-left:-22px;
+    border-radius:12px;background:var(--tint);color:var(--navy);font-size:20px;line-height:1;
+  }
+  .tab-bar.open{
+    display:flex;flex-direction:column;gap:0;position:absolute;left:24px;right:24px;top:calc(100% + 6px);
+    padding:8px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  }
+  .tab-bar.open .tab-btn{min-height:50px;padding:0 14px;border-radius:12px;text-align:left;font-size:17px;font-weight:700;color:var(--navy)}
+  .tab-bar.open .tab-btn.active{background:var(--tint);color:var(--accent)}
+  .cat-grid,.grid-3,.price-wrap,.broken-grid{grid-template-columns:1fr 1fr}
+  .hero-in{gap:32px}
+  .store,.store.one{grid-template-columns:1fr;gap:28px;padding:40px 32px}
+  .cta-strip{flex-direction:column;align-items:stretch}
+  .cta-strip .btn{flex:1}
 }
-@media(max-width:560px){
-  .cat-grid,.grid-3,.grid-2,.grid-4,.broken-grid,.info-grid{grid-template-columns:1fr}
-  .hero{padding:36px 0 42px}
-  section{padding:34px 0}
-  .wrap{padding:0 16px}
-  .brand small{display:none}
-  .hero-actions .btn,.cta-strip .btn,.cta-dark .btn{width:100%}
-  .cta-strip .actions,.cta-dark .actions{width:100%}
+@media(max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .header-in{height:60px}
+  .brand{font-size:20px}
+  .head-cta{padding:7px 16px;font-size:14px}
+  .tab-bar.open{left:18px;right:18px}
+  .hero{padding:36px 0 40px}
+  .hero-in{grid-template-columns:1fr;gap:30px}
+  .hero .lead{font-size:16.5px}
+  .must{font-size:16px;padding:8px 16px}
+  .hero-actions .btn,.store .btn{flex:1 1 100%;min-height:52px}
+  .hero-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px;aspect-ratio:auto}
+  .hero-photos img:is(:first-child,:last-child){position:static;width:100%;aspect-ratio:1;border:0;border-radius:18px;box-shadow:none}
+  .sub-hero{padding:28px 0 36px}
+  section{padding-top:60px}
+  .sub-hero + section{padding-top:44px}
+  .sec-head{margin-bottom:24px}
+  .cat-grid,.grid-3,.grid-2,.price-wrap{grid-template-columns:1fr;gap:12px}
+  .cat-card,.card{padding:24px 20px;border-radius:20px}
+  .step-num{margin-bottom:14px}
+  .broken-grid{gap:24px 12px}
+  .broken-card img{border-radius:18px}
+  .b-body{padding:10px 2px 0}
+  .broken-card h3{font-size:16.5px}
+  .broken-card p{font-size:14.5px;line-height:1.5}
+  .price-row{flex-direction:row;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:20px}
+  .price-name{font-size:17px}
+  .price-val{margin:0;padding:0;font-size:21px}
+  .cta-strip{margin-top:28px;padding:22px 20px;border-radius:20px;gap:16px}
+  .cta-strip p{font-size:17.5px}
+  .cta-strip .actions{flex-wrap:wrap}
+  .cta-strip .btn{flex:1 1 auto;padding:12px 14px}
+  .store,.store.one{padding:32px 22px;border-radius:24px}
+  .model-group{padding:20px 18px;border-radius:20px}
+  details.faq summary{padding:16px 46px 16px 18px;font-size:16.5px}
+  details.faq summary::after{right:20px}
+  .faq-a{padding:0 18px 18px}
+  footer{margin-top:64px}
+  .dock :is(a,button){font-size:14px}
 }
+@media(max-width:370px){.header-in{gap:10px}.menu-btn{margin-left:0}.brand small{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="wrap">
-    <div class="header-top">
-      <div class="brand" onclick="showTab('home')" role="button" tabindex="0">
-        <span class="brand-dot"></span>
-        <span>케이스뱅크</span>
-        <small>수완점</small>
-      </div>
-      <a class="head-cta" href="tel:01075535918">전화 문의</a>
-    </div>
-    <nav class="tab-bar" aria-label="메뉴">
+  <div class="wrap header-in">
+    <button class="brand" type="button" onclick="showTab('home')">
+      <span class="brand-dot"></span>
+      <span>케이스뱅크</span>
+      <small>수완점</small>
+    </button>
+    <nav class="tab-bar" id="topmenu" aria-label="메뉴">
       <button class="tab-btn active" data-tab="home" onclick="showTab('home')">메인</button>
       <button class="tab-btn" data-tab="used" onclick="showTab('used')">중고폰</button>
       <button class="tab-btn" data-tab="case" onclick="showTab('case')">케이스</button>
@@ -299,6 +301,8 @@ footer strong{color:#fff}
       <button class="tab-btn" data-tab="etc" onclick="showTab('etc')">기타</button>
       <button class="tab-btn" data-tab="order" onclick="showTab('order')">주문상품</button>
     </nav>
+    <a class="head-cta" href="tel:01075535918">전화 문의</a>
+    <button class="menu-btn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="topmenu" onclick="toggleMenu()">☰</button>
   </div>
 </header>
 
@@ -306,16 +310,22 @@ footer strong{color:#fff}
   <!-- ==================== 1. 메인 ==================== -->
   <div id="view-home" class="page-view active">
     <div class="hero">
-      <div class="wrap hero-inner">
-        <div class="hero-badge">광주 광산구 수완지구 · 매일 10:00 ~ 22:00</div>
+      <div class="wrap hero-in">
+        <div>
         <h1>중고폰부터 케이스·필름·태블릿까지<br><em>케이스뱅크 수완점</em> 한눈에</h1>
+        <div class="must">광주 광산구 수완지구 · 매일 10:00 ~ 22:00</div>
         <p class="lead">정상폰·파손폰 매입, 휴대폰 케이스 착용 확인, 필름 깔끔 부착, 태블릿 용품, 매장에 없는 주문상품까지 편하게 상담하세요.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="tel:01075535918">📞 010-7553-5918</a>
-          <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">💬 카톡 문의</a>
+          <a class="btn btn-primary" href="tel:01075535918">010-7553-5918</a>
+          <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">카톡 문의</a>
           <button class="btn btn-ghost" onclick="showTab('used')">파손폰 매입 사례 보기</button>
         </div>
         <div class="hero-note">광주 광산구 장신로 120 1층 106-1호 · 방문 전 재고·시세 문의 가능</div>
+        </div>
+        <div class="hero-photos">
+          <img src="images/broken-5-flip-out.jpg" width="640" height="640" alt="매장에 들어온 외부 유리 파손 Z플립">
+          <img src="images/broken-1-spot.jpg" width="640" height="640" alt="매장에 들어온 화면 흑점 파손폰">
+        </div>
       </div>
     </div>
 
@@ -327,38 +337,32 @@ footer strong{color:#fff}
           <p>매장에서 직접 보고, 고르고, 확인하고, 주문까지 한 번에 해결할 수 있어요.</p>
         </div>
         <div class="cat-grid">
-          <button class="cat-card" onclick="showTab('used')">
-            <div class="cat-icon">📱</div>
+          <button class="cat-card main" onclick="showTab('used')">
             <h3>중고폰</h3>
             <p>아이폰·갤럭시·Z플립·Z폴드 매입. 액정 파손·흑점·잔상·뒷판 파손폰까지 실제 사례 확인.</p>
             <div class="cat-go">자세히 보기 →</div>
           </button>
           <button class="cat-card" onclick="showTab('case')">
-            <div class="cat-icon">🛡️</div>
             <h3>케이스</h3>
             <p>투명·심플·범퍼·카드수납·다이어리·맥세이프·폴더블 힌지 보호 케이스까지 기종별 구비.</p>
             <div class="cat-go">자세히 보기 →</div>
           </button>
           <button class="cat-card" onclick="showTab('film')">
-            <div class="cat-icon">✨</div>
             <h3>필름</h3>
             <p>일반·고급 투명, 블루라이트, 강화유리, 사생활 보호(프라이버시), 풀커버 6단계 정찰 부착.</p>
             <div class="cat-go">가격표 보기 →</div>
           </button>
           <button class="cat-card" onclick="showTab('tablet')">
-            <div class="cat-icon">📲</div>
             <h3>태블릿</h3>
             <p>갤럭시탭·아이패드 보호 케이스, 강화유리, 종이질감 필름 및 대형 화면 부착·주문 상담.</p>
             <div class="cat-go">자세히 보기 →</div>
           </button>
           <button class="cat-card" onclick="showTab('etc')">
-            <div class="cat-icon">🔌</div>
             <h3>기타</h3>
             <p>고속충전기·케이블·보조배터리·거치대·스트랩 등 필수 액세서리와 선불폰 상담 안내.</p>
             <div class="cat-go">자세히 보기 →</div>
           </button>
           <button class="cat-card" onclick="showTab('order')">
-            <div class="cat-icon">📦</div>
             <h3>주문상품</h3>
             <p>매장에 없는 구형·특수 기종이나 원하는 디자인 제품도 찾아서 주문·입고 후 연락드려요.</p>
             <div class="cat-go">주문 안내 →</div>
@@ -367,7 +371,7 @@ footer strong{color:#fff}
       </div>
     </section>
 
-    <section class="soft">
+    <section>
       <div class="wrap">
         <div class="sec-head">
           <div class="kicker">케이스뱅크 수완점 특징</div>
@@ -392,31 +396,22 @@ footer strong{color:#fff}
 
     <section>
       <div class="wrap">
-        <div class="sec-head">
-          <div class="kicker">매장 안내</div>
-          <h2>오시는 길 · 영업시간</h2>
-        </div>
-        <div class="info-grid">
-          <div class="info-item">
-            <div class="label">매장 주소</div>
-            <div class="val">광주 광산구 장신로 120 1층 106-1호</div>
-            <div class="sub">케이스뱅크 수완점</div>
-          </div>
-          <div class="info-item">
-            <div class="label">영업시간</div>
-            <div class="val">매일 10:00 ~ 22:00</div>
-            <div class="sub">늦은 저녁에도 편하게 들러 주세요</div>
-          </div>
-        </div>
-        <div style="margin-top:18px" class="cta-dark">
+        <div class="store">
           <div>
+            <div class="kicker">오시는 길 · 영업시간</div>
             <h2>재고·시세·주문 무엇이든 물어보세요</h2>
             <p>방문 전 전화나 카톡으로 기종만 알려 주시면 빠르게 확인해 드립니다.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="tel:01075535918">전화 상담</a>
+              <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">카톡 문의</a>
+            </div>
           </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="tel:01075535918">📞 전화 상담</a>
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">💬 카톡 문의</a>
-          </div>
+          <dl>
+            <div><dt>매장</dt><dd>케이스뱅크 수완점</dd></div>
+            <div><dt>주소</dt><dd>광주 광산구 장신로 120 1층 106-1호</dd></div>
+            <div><dt>영업시간</dt><dd>매일 10:00 ~ 22:00<small>늦은 저녁에도 편하게 들러 주세요</small></dd></div>
+            <div><dt>전화</dt><dd>010-7553-5918</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -426,9 +421,10 @@ footer strong{color:#fff}
   <div id="view-used" class="page-view">
     <div class="sub-hero">
       <div class="wrap">
-        <div class="kicker">중고폰 · 파손폰 매입</div>
+        <div class="crumb"><button type="button" onclick="showTab('home')">홈</button> › 중고폰</div>
         <h1>정상폰부터 심한 파손폰까지 매입합니다</h1>
-        <p>아이폰, 갤럭시 S·노트, Z플립·Z폴드까지 매장에서 직접 확인해 대략 금액을 먼저 안내하고, 전문 중고업체 견적으로 매입합니다.</p>
+        <div class="must">중고폰 · 파손폰 매입</div>
+        <p class="lead">아이폰, 갤럭시 S·노트, Z플립·Z폴드까지 매장에서 직접 확인해 대략 금액을 먼저 안내하고, 전문 중고업체 견적으로 매입합니다.</p>
       </div>
     </div>
 
@@ -441,42 +437,42 @@ footer strong{color:#fff}
         </div>
         <div class="broken-grid">
           <div class="broken-card">
-            <img src="images/broken-1-spot.jpg" alt="액정 모서리 파손 및 검은 흑점 사례">
+            <img loading="lazy" src="images/broken-1-spot.jpg" alt="액정 모서리 파손 및 검은 흑점 사례">
             <div class="b-body">
               <h3>액정 파손 · 흑점(멍)</h3>
               <p>모서리가 깨지고 화면에 검은 멍이 번진 기기</p>
             </div>
           </div>
           <div class="broken-card">
-            <img src="images/broken-2-screen.jpg" alt="화면 백화 줄감 흑점 파손 사례">
+            <img loading="lazy" src="images/broken-2-screen.jpg" alt="화면 백화 줄감 흑점 파손 사례">
             <div class="b-body">
               <h3>화면 백화 · 줄감 파손</h3>
               <p>화면이 나가 흰 빛이나 줄이 생기고 일부만 보이는 기기</p>
             </div>
           </div>
           <div class="broken-card">
-            <img src="images/broken-3-back.jpg" alt="후면 유리 파손 사례">
+            <img loading="lazy" src="images/broken-3-back.jpg" alt="후면 유리 파손 사례">
             <div class="b-body">
               <h3>후면 유리 심한 파손</h3>
               <p>뒷판 유리가 여러 갈래로 금 가고 깨진 기기</p>
             </div>
           </div>
           <div class="broken-card">
-            <img src="images/broken-4-flip-in.jpg" alt="Z플립 내부 힌지 주름 손상 사례">
+            <img loading="lazy" src="images/broken-4-flip-in.jpg" alt="Z플립 내부 힌지 주름 손상 사례">
             <div class="b-body">
               <h3>폴더블 힌지 · 주름 손상</h3>
               <p>Z플립·Z폴드 내부 화면 접힘 부위가 손상된 기기</p>
             </div>
           </div>
           <div class="broken-card">
-            <img src="images/broken-5-flip-out.jpg" alt="Z플립 외부 유리 파손 사례">
+            <img loading="lazy" src="images/broken-5-flip-out.jpg" alt="Z플립 외부 유리 파손 사례">
             <div class="b-body">
               <h3>폴더블 외부 유리 파손</h3>
               <p>플립·폴드 외부 뒷유리가 깨지고 손상된 기기</p>
             </div>
           </div>
           <div class="broken-card">
-            <img src="images/broken-6-burnin.jpg" alt="화면 잔상 번인 모서리 금 사례">
+            <img loading="lazy" src="images/broken-6-burnin.jpg" alt="화면 잔상 번인 모서리 금 사례">
             <div class="b-body">
               <h3>화면 잔상(번인) · 금</h3>
               <p>화면에 자국이 심하게 남고 모서리가 깨진 기기</p>
@@ -486,14 +482,14 @@ footer strong{color:#fff}
         <div class="cta-strip">
           <p>사진만 찍어 보내 주셔도 방문 전 매입 가능 여부를 안내해 드려요.</p>
           <div class="actions">
-            <a class="btn btn-call" href="tel:01075535918">📞 전화 상담</a>
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">💬 카톡으로 사진 보내기</a>
+            <a class="btn btn-call" href="tel:01075535918">전화 상담</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">카톡으로 사진 보내기</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="soft">
+    <section>
       <div class="wrap">
         <div class="sec-head">
           <div class="kicker">매입 품목 · 절차</div>
@@ -551,9 +547,10 @@ footer strong{color:#fff}
   <div id="view-case" class="page-view">
     <div class="sub-hero">
       <div class="wrap">
-        <div class="kicker">휴대폰 케이스</div>
+        <div class="crumb"><button type="button" onclick="showTab('home')">홈</button> › 케이스</div>
         <h1>내 폰에 딱 맞는 케이스를 직접 대보고 고르세요</h1>
-        <p>아이폰·갤럭시·폴더블까지 기종별로 다양한 스타일을 준비해 두고 있습니다.</p>
+        <div class="must">휴대폰 케이스</div>
+        <p class="lead">아이폰·갤럭시·폴더블까지 기종별로 다양한 스타일을 준비해 두고 있습니다.</p>
       </div>
     </div>
 
@@ -564,32 +561,32 @@ footer strong{color:#fff}
           <h2>매장에서 만나보실 수 있는 케이스</h2>
         </div>
         <div class="grid-3">
-          <div class="card">
+          <div class="card line">
             <h3>투명 · 심플 · 슬림</h3>
             <p>기기 본연의 색감을 살리는 클리어 젤리·하드·무광 매트 디자인.</p>
             <div class="tag-row"><span class="tag">변색 방지</span><span class="tag">가벼운 그립</span></div>
           </div>
-          <div class="card">
+          <div class="card line">
             <h3>맥세이프 · 카드수납</h3>
             <p>자력 충전이 가능한 맥세이프 호환 케이스와 실용적인 카드 슬롯·범퍼.</p>
             <div class="tag-row"><span class="tag">카드 1~2장</span><span class="tag">충격 보호</span></div>
           </div>
-          <div class="card">
+          <div class="card line">
             <h3>다이어리 · 지갑형</h3>
             <p>화면과 카드를 함께 보호하는 가죽·패브릭 느낌의 플립 다이어리 케이스.</p>
             <div class="tag-row"><span class="tag">전면 보호</span><span class="tag">거치 기능</span></div>
           </div>
-          <div class="card">
+          <div class="card line">
             <h3>폴더블 힌지 보호</h3>
             <p>Z플립·Z폴드 전용 슬림·링·카드·힌지 보호 일체형 케이스.</p>
             <div class="tag-row"><span class="tag">힌지 보호</span><span class="tag">전용 설계</span></div>
           </div>
-          <div class="card">
+          <div class="card line">
             <h3>충격방지 범퍼</h3>
             <p>모서리 에어쿠션과 카메라 테두리를 도톰하게 설계한 보호력 중심 모델.</p>
             <div class="tag-row"><span class="tag">낙하 보호</span><span class="tag">단단한 마감</span></div>
           </div>
-          <div class="card">
+          <div class="card line">
             <h3>구형 · 희소 기종 주문</h3>
             <p>보급형·구형 기종은 재고 확인 후 없는 경우 바로 주문해 드립니다.</p>
             <div class="tag-row"><span class="tag">기종 확인</span><span class="tag">주문 가능</span></div>
@@ -598,14 +595,14 @@ footer strong{color:#fff}
         <div class="cta-strip">
           <p>찾으시는 기종·스타일 재고가 있는지 방문 전 확인해 드려요.</p>
           <div class="actions">
-            <a class="btn btn-call" href="tel:01075535918">📞 재고 문의</a>
+            <a class="btn btn-call" href="tel:01075535918">재고 문의</a>
             <button class="btn btn-outline" onclick="showTab('order')">없는 기종 주문 안내 →</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="soft" id="models-section">
+    <section id="models-section">
       <div class="wrap">
         <div class="sec-head">
           <div class="kicker">케이스뱅크 취급기종</div>
@@ -624,9 +621,10 @@ footer strong{color:#fff}
   <div id="view-film" class="page-view">
     <div class="sub-hero">
       <div class="wrap">
-        <div class="kicker">필름 부착</div>
+        <div class="crumb"><button type="button" onclick="showTab('home')">홈</button> › 필름</div>
         <h1>먼지·기포 걱정 없이 깔끔하게 부착해 드립니다</h1>
-        <p>정찰 가격표 6단계 기준으로 기종과 용도에 맞는 필름을 추천해 드려요.</p>
+        <div class="must">필름 부착</div>
+        <p class="lead">정찰 가격표 6단계 기준으로 기종과 용도에 맞는 필름을 추천해 드려요.</p>
       </div>
     </div>
 
@@ -667,8 +665,8 @@ footer strong{color:#fff}
           <p>지금 쓰시는 기종에 맞는 필름 재고 바로 확인하세요.</p>
           <div class="actions">
             <button class="btn btn-outline" onclick="goModels()">취급기종 검색 →</button>
-            <a class="btn btn-call" href="tel:01075535918">📞 전화 문의</a>
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">💬 카톡 문의</a>
+            <a class="btn btn-call" href="tel:01075535918">전화 문의</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">카톡 문의</a>
           </div>
         </div>
       </div>
@@ -679,9 +677,10 @@ footer strong{color:#fff}
   <div id="view-tablet" class="page-view">
     <div class="sub-hero">
       <div class="wrap">
-        <div class="kicker">태블릿 용품</div>
+        <div class="crumb"><button type="button" onclick="showTab('home')">홈</button> › 태블릿</div>
         <h1>갤럭시탭 · 아이패드 케이스와 강화유리</h1>
-        <p>큰 화면이라 혼자 붙이기 어려운 태블릿 필름도 깔끔하게 부착·주문 도와드려요.</p>
+        <div class="must">태블릿 용품</div>
+        <p class="lead">큰 화면이라 혼자 붙이기 어려운 태블릿 필름도 깔끔하게 부착·주문 도와드려요.</p>
       </div>
     </div>
 
@@ -705,8 +704,8 @@ footer strong{color:#fff}
         <div class="cta-strip">
           <p>모델명만 알려 주시면 호환되는 필름·케이스 재고와 주문 일정을 알려 드려요.</p>
           <div class="actions">
-            <a class="btn btn-call" href="tel:01075535918">📞 전화 문의</a>
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">💬 모델명 보내기</a>
+            <a class="btn btn-call" href="tel:01075535918">전화 문의</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">모델명 보내기</a>
           </div>
         </div>
       </div>
@@ -717,9 +716,10 @@ footer strong{color:#fff}
   <div id="view-etc" class="page-view">
     <div class="sub-hero">
       <div class="wrap">
-        <div class="kicker">기타 액세서리 · 상담</div>
+        <div class="crumb"><button type="button" onclick="showTab('home')">홈</button> › 기타</div>
         <h1>매일 쓰는 휴대폰 필수품도 함께 챙기세요</h1>
-        <p>충전·거치·스트랩 액세서리와 알뜰·선불폰 개통 상담까지 한 번에 가능합니다.</p>
+        <div class="must">기타 액세서리 · 상담</div>
+        <p class="lead">충전·거치·스트랩 액세서리와 알뜰·선불폰 개통 상담까지 한 번에 가능합니다.</p>
       </div>
     </div>
 
@@ -746,8 +746,8 @@ footer strong{color:#fff}
         <div class="cta-strip">
           <p>필요하신 물건이 매장에 있는지 먼저 물어보세요.</p>
           <div class="actions">
-            <a class="btn btn-call" href="tel:01075535918">📞 전화 문의</a>
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">💬 카톡 문의</a>
+            <a class="btn btn-call" href="tel:01075535918">전화 문의</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">카톡 문의</a>
           </div>
         </div>
       </div>
@@ -758,9 +758,10 @@ footer strong{color:#fff}
   <div id="view-order" class="page-view">
     <div class="sub-hero">
       <div class="wrap">
-        <div class="kicker">맞춤 주문상품</div>
+        <div class="crumb"><button type="button" onclick="showTab('home')">홈</button> › 주문상품</div>
         <h1>매장에 없는 상품도 찾아서 주문해 드립니다</h1>
-        <p>구형·특수 기종 케이스, 태블릿 강화유리, 원하시는 브랜드·색상 제품까지 편하게 맡겨 주세요.</p>
+        <div class="must">맞춤 주문상품</div>
+        <p class="lead">구형·특수 기종 케이스, 태블릿 강화유리, 원하시는 브랜드·색상 제품까지 편하게 맡겨 주세요.</p>
       </div>
     </div>
 
@@ -787,14 +788,14 @@ footer strong{color:#fff}
             <p>물건이 매장에 도착하면 바로 연락드립니다. 방문해서 필름 부착까지 같이 하실 수도 있어요.</p>
           </div>
         </div>
-        <div style="margin-top:20px" class="cta-dark">
+        <div style="margin-top:36px" class="store one">
           <div>
             <h2>원하시는 제품 사진만 보내 주셔도 돼요</h2>
             <p>기종 확인부터 비슷한 디자인 추천·주문까지 챙겨 드립니다.</p>
           </div>
           <div class="actions">
-            <a class="btn btn-primary" href="tel:01075535918">📞 주문 상담</a>
-            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">💬 카톡으로 요청</a>
+            <a class="btn btn-primary" href="tel:01075535918">주문 상담</a>
+            <a class="btn btn-kakao" href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">카톡으로 요청</a>
           </div>
         </div>
       </div>
@@ -812,6 +813,12 @@ footer strong{color:#fff}
     <div>중고폰 · 케이스 · 필름 · 태블릿 · 기타 · 주문상품</div>
   </div>
 </footer>
+
+<nav class="dock" aria-label="빠른 상담">
+  <a href="https://pf.kakao.com/_xkvzXn" target="_blank" rel="noopener">카톡 문의</a>
+  <button type="button" onclick="showTab('used')">중고폰 매입</button>
+  <a class="primary" href="tel:01075535918">전화 상담</a>
+</nav>
 
 <script>
 const MODEL_GROUPS = [
@@ -884,6 +891,15 @@ function goModels(){
   }, 60);
 }
 
+function toggleMenu(open){
+  const menu = document.getElementById('topmenu');
+  const isOpen = menu.classList.toggle('open', open);
+  document.querySelector('.menu-btn').setAttribute('aria-expanded', isOpen);
+}
+document.addEventListener('click', e => {
+  if(!e.target.closest('header')) toggleMenu(false);
+});
+
 const TABS = ['home','used','case','film','tablet','etc','order'];
 function showTab(name){
   if(!TABS.includes(name)) name = 'home';
@@ -891,11 +907,11 @@ function showTab(name){
   document.querySelectorAll('.tab-btn').forEach(el => {
     const isAct = el.dataset.tab === name;
     el.classList.toggle('active', isAct);
-    if(isAct) el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
   });
   const target = document.getElementById('view-' + name);
   if(target) target.classList.add('active');
-  window.scrollTo({top:0, behavior:'smooth'});
+  toggleMenu(false);
+  window.scrollTo({top:0, behavior:'instant'});
   if(location.hash !== '#' + name){
     try { history.replaceState(null, '', '#' + name); } catch(e){}
   }
