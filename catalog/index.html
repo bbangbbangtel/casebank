@@ -173,6 +173,19 @@ main{padding:16px 0 0}
 .order-selects.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:560px){ .order-selects{grid-template-columns:1fr} .order-selects.three{grid-template-columns:1fr} }
 .order-selects select{height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 8px;font-size:13.5px;max-width:100%;color:var(--text)}
+.order-who{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.order-who label{font-size:12px;font-weight:700;color:var(--muted)}
+.order-who input{display:block;width:100%;height:44px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 11px;font-size:16px;color:var(--text)}
+.order-box .bad{border-color:#c62828 !important;box-shadow:0 0 0 3px rgba(198,40,40,.14)}
+.order-err{margin:10px 0 0;font-size:13.5px;font-weight:700;color:#b3261e}
+.agree{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-size:13.5px;font-weight:700;border-radius:8px;padding:4px}
+.agree input{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:var(--orange-dark)}
+.agree-more{margin:4px 0 0 33px;font-size:12px;line-height:1.6;color:var(--muted)}
+.hp{position:absolute;left:-9999px}
+.done{text-align:center;padding:20px 8px}
+.done b{display:block;font-size:19px;margin-bottom:6px;color:var(--ok)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.sms{width:100%;height:52px;margin-top:12px;background:var(--orange-dark);color:#fff;font-size:16.5px}
 .msg-preview{margin:10px 0 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .order-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 16px;border-radius:11px;font-weight:800;font-size:14px;text-decoration:none;border:0}
@@ -182,7 +195,7 @@ main{padding:16px 0 0}
 .btn.call{background:var(--orange);color:#fff}
 .hint{margin:9px 0 0;font-size:12px;color:var(--muted)}
 
-.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:rgba(42,22,8,.94);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:200}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);background:rgba(42,22,8,.94);color:#fff;padding:10px 16px;border-radius:16px;width:max-content;max-width:calc(100vw - 32px);text-align:center;font-size:13.5px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:200}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 body.modal-open{overflow:hidden}
 </style>
@@ -261,6 +274,9 @@ body.modal-open{overflow:hidden}
   'use strict';
   var C = window.CATALOG;
   if(!C){ document.getElementById('grid').innerHTML = '<p style="padding:24px">데이터 파일(data.js)을 불러오지 못했습니다.</p>'; return; }
+
+  /* 주문이 저장되는 구글시트 주소 (비어 있으면 주문하기 버튼이 나오지 않음) */
+  var ORDER_URL = 'https://script.google.com/macros/s/AKfycbzrOa0qQIledoKur6OsWr3l90l6f8z90n1y4LmJpcDT5qizKhwmYFMnAqAXRpqX6HMhyQ/exec';
 
   /* =========================================================
      케이스 종류별 판매가 표 (여기만 채우면 카드·모달·문의문구에 일괄 반영)
@@ -524,7 +540,7 @@ body.modal-open{overflow:hidden}
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1700);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3500);
   }
 
   function splitPlus(text){
@@ -580,19 +596,28 @@ body.modal-open{overflow:hidden}
           '<div class="chips" id="mDesignChips"></div>' +
         '</section>' +
         '<section class="order-box">' +
-          '<h4>주문 문의 문구</h4>' +
+          '<h4>주문하기</h4>' +
           '<div class="order-selects' + (p.variants.length ? ' three' : '') + '">' +
             (p.variants.length ? '<select id="mVarSelect" aria-label="케이스 선택"><option value="">케이스 선택</option>' + p.variants.map(function(v){ return '<option value="' + esc(v) + '">' + esc(v) + '</option>'; }).join('') + '</select>' : '') +
             '<select id="mModelSelect" aria-label="기종 선택"><option value="">기종 선택</option>' + p.models.map(function(m){ return '<option value="' + esc(m.name) + '"' + (m.soldout ? ' disabled' : '') + '>' + esc(m.raw) + (m.soldout ? ' 품절' : '') + '</option>'; }).join('') + '</select>' +
             '<select id="mDesignSelect" aria-label="디자인 선택"><option value="">디자인 선택</option>' + p.designs.map(function(d){ return '<option value="' + esc(d) + '"' + (isSold(p, d) ? ' disabled' : '') + '>' + esc(d) + (isSold(p, d) ? ' 품절' : '') + '</option>'; }).join('') + '</select>' +
           '</div>' +
+          '<div class="order-who">' +
+            '<label>고객명<input id="mName" type="text" autocomplete="name" maxlength="20" placeholder="예: 홍길동"></label>' +
+            '<label>전화번호<input id="mPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></label>' +
+          '</div>' +
           '<pre class="msg-preview" id="msgPreview"></pre>' +
+          '<p class="order-err hidden" id="orderErr" role="alert"></p>' +
+          (ORDER_URL ? '<label class="agree"><input id="mAgree" type="checkbox"><span>개인정보 수집·이용에 동의합니다 (필수)</span></label>' +
+            '<p class="agree-more">수집 항목: 고객명, 전화번호 · 목적: 주문 확인과 연락 · 보관: 상품 전달 후 3개월까지 구글 스프레드시트에 보관한 뒤 삭제 · 동의하지 않으셔도 되며, 이 경우 전화나 매장 방문으로 주문하실 수 있습니다.</p>' +
+            '<label class="hp" aria-hidden="true">website<input id="mSite" type="text" tabindex="-1" autocomplete="off"></label>' +
+            '<button class="btn sms" type="button" id="orderBtn">주문하기</button>' : '') +
           '<div class="order-actions">' +
             '<button class="btn primary" type="button" id="copyBtn">문구 복사</button>' +
             '<a class="btn kakao" href="' + esc(C.store.kakaoUrl) + '" target="_blank" rel="noopener">카카오톡 문의</a>' +
             '<a class="btn call" href="' + esc(C.store.phoneHref) + '">전화 주문</a>' +
           '</div>' +
-          '<p class="hint">기종·디자인을 고르면 위 문구가 자동으로 만들어집니다. 복사해서 카카오톡이나 문자로 보내 주세요.</p>' +
+          '<p class="hint">주문이 접수되면 매장에서 가격과 재고를 확인해 연락드립니다. 급하시면 카카오톡이나 전화로 문의해 주세요.</p>' +
         '</section>' +
       '</div>';
 
@@ -610,6 +635,11 @@ body.modal-open{overflow:hidden}
     }
     var sh = $('.sheets', modal);
     if(sh) $('.fold', sh).addEventListener('click', function(){ sh.open = false; sh.scrollIntoView({ block: 'nearest' }); });
+    $('#mName').value = who.name; $('#mPhone').value = who.phone;
+    $('#mName').addEventListener('input', function(e){ who.name = e.target.value; updateMsg(); });
+    $('#mPhone').addEventListener('input', function(e){ who.phone = e.target.value = fmtPhone(e.target.value); updateMsg(); });
+    if(ORDER_URL){ $('#orderBtn').addEventListener('click', sendOrder); $('#mAgree').addEventListener('change', function(){ updateMsg(); }); }
+    $('.order-actions .kakao', modal).addEventListener('click', function(){ copyMsg(); });
     $('#copyBtn').addEventListener('click', function(){ copyMsg(); });
 
     $all('[data-close]', modal).forEach(function(el){ el.addEventListener('click', closeModal); });
@@ -663,19 +693,81 @@ body.modal-open{overflow:hidden}
     renderDesignChips(); updateMsg();
   }
 
+  var who = { name: '', phone: '' };
+  function fmtPhone(v){
+    var n = v.replace(/\D/g, '').slice(0, 11);
+    if(n.length < 4) return n;
+    if(n.length < 8) return n.slice(0, 3) + '-' + n.slice(3);
+    return n.slice(0, 3) + '-' + n.slice(3, n.length - 4) + '-' + n.slice(-4);
+  }
+  function missing(){
+    var p = mState.p, out = [];
+    if(p.variants.length && !mState.variant) out.push(['#mVarSelect', '케이스']);
+    if(!mState.model) out.push(['#mModelSelect', '기종']);
+    if(!mState.design) out.push(['#mDesignSelect', '디자인']);
+    if(!who.name.trim()) out.push(['#mName', '고객명']);
+    if(!/^01\d{8,9}$/.test(who.phone.replace(/\D/g, ''))) out.push(['#mPhone', '전화번호']);
+    if(!$('#mAgree').checked) out.push(['#mAgree', '개인정보 동의']);
+    return out;
+  }
+  function showMissing(list){
+    $all('.bad', modal).forEach(function(e){ e.classList.remove('bad'); });
+    list.forEach(function(x){ (x[0] === '#mAgree' ? $('.agree', modal) : $(x[0])).classList.add('bad'); });
+    var er = $('#orderErr');
+    er.textContent = list.length ? list.map(function(x){ return x[1]; }).join(', ') + ' 확인해 주세요.' : '';
+    er.classList.toggle('hidden', !list.length);
+  }
+  function newId(){
+    var a = new Uint32Array(2); crypto.getRandomValues(a);
+    return Date.now().toString(36) + '-' + a[0].toString(36) + a[1].toString(36);
+  }
+  function sendOrder(){
+    var list = missing(), st = mState, p = st.p, btn = $('#orderBtn');
+    st.tried = true;
+    showMissing(list);
+    if(list.length){ $(list[0][0]).focus(); return; }
+    var m = p.models.filter(function(x){ return x.name === st.model; })[0];
+    var data = { name: who.name.trim(), phone: who.phone, model: m.raw, design: st.design, product: p.name, sku: p.sku || '', type: p.type, variant: st.variant || '', agree: true, website: $('#mSite').value };
+    /* 같은 내용을 다시 누르면 같은 번호로 보내 시트에 두 번 적히지 않게 함 */
+    var sig = JSON.stringify(data);
+    if(st.sig !== sig){ st.sig = sig; st.orderId = newId(); }
+    data.id = st.orderId;
+    btn.disabled = true; btn.textContent = '접수하는 중...';
+    var ctl = new AbortController();
+    var timer = setTimeout(function(){ ctl.abort(); }, 30000);
+    fetch(ORDER_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), signal: ctl.signal })
+      .then(function(r){ return r.json(); })
+      .then(function(r){
+        if(!r || r.ok !== true) throw new Error('order');
+        if(mState !== st){ toast('주문이 접수되었습니다.'); return; }
+        $('.order-box', modal).innerHTML = '<div class="done" role="status" tabindex="-1"><b>주문이 접수되었습니다</b>' + esc(data.name) + '님, 매장에서 확인하고 ' + esc(data.phone) + ' 번호로 연락드리겠습니다.</div>';
+        $('.done', modal).focus();
+      })
+      .catch(function(){
+        if(mState !== st){ toast('주문이 접수되지 않았습니다. 다시 시도하시거나 전화로 문의해 주세요.'); return; }
+        var er = $('#orderErr');
+        er.textContent = '접수를 확인하지 못했습니다. 주문하기를 다시 눌러 주세요. 계속 안 되면 카카오톡이나 전화로 주문해 주세요.';
+        er.classList.remove('hidden');
+        btn.disabled = false; btn.textContent = '다시 주문하기';
+      })
+      .then(function(){ clearTimeout(timer); });
+  }
+
   function buildMsg(){
     var p = mState.p;
     var m = null;
     for(var i = 0; i < p.models.length; i++){ if(p.models[i].name === mState.model){ m = p.models[i]; break; } }
     var d = mState.design;
     var lines = [];
-    lines.push('[케이스뱅크 수완점] 케이스 주문 문의');
+    lines.push('[케이스뱅크 수완점] 케이스 주문');
     lines.push('');
     lines.push('종류: ' + p.type);
     lines.push('상품: ' + p.name + (p.sku ? ' (' + p.sku + ')' : ''));
     if(p.variants && p.variants.length) lines.push('케이스: ' + (mState.variant || '(선택 전 - ' + p.variants.join(' / ') + ')'));
     lines.push('기종: ' + (m ? m.raw : '(선택 전)'));
     lines.push('디자인: ' + (d ? d : '(선택 전)'));
+    lines.push('고객명: ' + (who.name.trim() || '(입력 전)'));
+    lines.push('전화번호: ' + (who.phone || '(입력 전)'));
     var v = PRICES[p.type];
     lines.push('가격: ' + ((v === null || v === undefined || v === '' || isNaN(Number(v))) ? '문의' : priceOf(p.type)));
     return lines.join('\n');
@@ -683,9 +775,11 @@ body.modal-open{overflow:hidden}
   function updateMsg(){
     var el = $('#msgPreview');
     if(el) el.textContent = buildMsg();
+    if(mState.tried) showMissing(missing());
   }
 
-  function copyMsg(){
+  function copyMsg(okMsg){
+    okMsg = okMsg || '주문 내용을 복사했습니다. 대화창에 붙여넣어 주세요.';
     var text = buildMsg();
     function fallback(){
       var ta = document.createElement('textarea');
@@ -697,10 +791,10 @@ body.modal-open{overflow:hidden}
       var ok = false;
       try{ ok = document.execCommand('copy'); }catch(e){}
       document.body.removeChild(ta);
-      toast(ok ? '주문 문의 문구를 복사했습니다.' : '복사가 안 되면 문구를 길게 눌러 선택해 복사해 주세요.');
+      toast(ok ? okMsg : '복사가 안 되면 문구를 길게 눌러 선택해 복사해 주세요.');
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ toast('주문 문의 문구를 복사했습니다.'); }, fallback);
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
     } else { fallback(); }
   }
 
