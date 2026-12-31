@@ -50,10 +50,7 @@ img{display:block}
 
 /* ---------- filters ---------- */
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-.filters{background:rgba(247,244,239,.94);border-bottom:1px solid var(--line);padding:14px 0 12px}
-@media (min-width:900px){
-  .filters{position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px)}
-}
+.filters{background:rgba(247,244,239,.94);padding:14px 0 4px}
 .sec-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 0 0}
 .sec-tabs button{min-height:60px;border:2px solid var(--brown);border-radius:14px;background:#fff;color:var(--brown);font-weight:800;font-size:17px;line-height:1.25;padding:8px}
 .sec-tabs small{display:block;font-size:12.5px;font-weight:600;opacity:.75;margin-top:2px}
@@ -89,7 +86,13 @@ img{display:block}
 .suggest .opt .hit{background:#ffe0c7;border-radius:3px;padding:0 1px}
 .suggest .empty-s{padding:10px 12px;font-size:13px;color:var(--muted)}
 
-.result-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;min-height:32px}
+/* 스크롤하면 이 한 줄만 위에 남김. 선택 칸 전체를 붙이면 태블릿에서 상품이 가려짐 */
+.result-row{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:7px 0;margin-bottom:12px;background:rgba(247,244,239,.96);border-bottom:1px solid var(--line)}
+.result-row .reset{flex:0 0 auto}
+.repick{display:none;flex:0 0 auto;border:0;border-radius:999px;background:var(--brown);color:#fff;font-weight:700;font-size:13px;padding:8px 14px}
+.result-row.stuck .repick{display:block}
+.result-row.stuck .reset{display:none}
+main{min-height:calc(100vh - 60px)}
 .result-count{font-size:13.5px;color:var(--muted)}
 .result-count b{color:var(--orange-dark);font-size:15px}
 .reset{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--brown)}
@@ -251,11 +254,12 @@ body.modal-open{overflow:hidden}
         </div>
       </div>
     </div>
-    <div class="result-row">
-      <div class="result-count" id="resultCount" aria-live="polite"></div>
-      <button class="reset" id="resetBtn" type="button">전체 보기</button>
-    </div>
   </section>
+  <div class="result-row" id="resultRow">
+    <div class="result-count" id="resultCount" aria-live="polite"></div>
+    <button class="reset" id="resetBtn" type="button">전체 보기</button>
+    <button class="repick" id="repickBtn" type="button">다시 고르기</button>
+  </div>
 
   <main>
     <div class="grid" id="grid"></div>
@@ -390,6 +394,15 @@ body.modal-open{overflow:hidden}
     });
   }
 
+  /* 고르고 나면 선택 칸을 위로 올려 상품이 화면을 채우게 함 */
+  var filtersEl = $('#filters');
+  function filtersEnd(){ return filtersEl.getBoundingClientRect().bottom; }
+  function showResults(){ window.scrollTo({ top: Math.ceil(window.pageYOffset + filtersEnd()), behavior: 'smooth' }); }
+  function markStuck(){ $('#resultRow').classList.toggle('stuck', filtersEnd() <= 1); }
+  window.addEventListener('scroll', markStuck, { passive: true });
+  window.addEventListener('resize', markStuck);
+  $('#repickBtn').addEventListener('click', function(){ window.scrollTo({ top: window.pageYOffset + filtersEl.getBoundingClientRect().top, behavior: 'smooth' }); });
+
   /* ---------- type chips ---------- */
   var typeChips = $('#typeChips');
   function renderTypeChips(){
@@ -403,7 +416,7 @@ body.modal-open{overflow:hidden}
       b.addEventListener('click', function(){
         state.type = b.getAttribute('data-type') || null;
         renderTypeChips(); applyFilter();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showResults();
       });
     });
   }
@@ -533,6 +546,7 @@ body.modal-open{overflow:hidden}
         modelSuggest.classList.add('hidden');
         modelClear.classList.remove('hidden');
         applyFilter();
+        modelInput.blur(); showResults();
       });
     });
   }
