@@ -54,6 +54,10 @@ img{display:block}
 @media (min-width:900px){
   .filters{position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px)}
 }
+.sec-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 0 0}
+.sec-tabs button{min-height:60px;border:2px solid var(--brown);border-radius:14px;background:#fff;color:var(--brown);font-weight:800;font-size:17px;line-height:1.25;padding:8px}
+.sec-tabs small{display:block;font-size:12.5px;font-weight:600;opacity:.75;margin-top:2px}
+.sec-tabs button[aria-pressed=true]{background:var(--brown);color:#fff}
 .group-tabs{display:flex;gap:8px;flex-wrap:wrap;background:#efe8de;border:1px solid var(--line);padding:4px;border-radius:999px;width:max-content;max-width:100%}
 .gtab{border:0;background:transparent;color:var(--brown);font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px;white-space:nowrap}
 .gtab .n{font-weight:600;opacity:.65;margin-left:4px;font-size:12.5px}
@@ -163,7 +167,7 @@ main{padding:16px 0 0}
 .lspec div{display:grid;grid-template-columns:96px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .lspec dt{font-weight:700}.lspec dd{margin:0}
 .lnote{margin:10px 0 0;padding-left:1.1em;font-size:13px;color:var(--muted);line-height:1.7}
-@media (max-width:640px){.group-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%;border-radius:18px}.gtab{padding:10px 6px}}
+@media (max-width:640px){.group-tabs{display:flex;width:100%;flex-wrap:nowrap;justify-content:space-between;gap:0}.gtab{padding:9px 7px;font-size:12.5px;letter-spacing:-.03em}.gtab .n{margin-left:2px}}
 .m-variants{margin-top:8px;font-size:13px;color:var(--brown);background:#faf6f0;border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
 .m-variants b{color:var(--orange-dark)}
 
@@ -220,12 +224,13 @@ body.modal-open{overflow:hidden}
   <div class="hero-inner">
     <div class="eyebrow">CASEBANK SUWAN</div>
     <h1>케이스뱅크 수완점 <span>케이스 카탈로그</span></h1>
-    <p class="sub">디자인 케이스와 천연 가죽 주문제작을 한 곳에서 · <b id="heroCount"></b></p>
+    <p class="sub"><b id="heroCount"></b></p>
     <div class="note">궁금한 점은 카카오톡·전화로 문의해 주세요 · 매일 10:00~22:00</div>
   </div>
 </header>
 
 <div class="wrap">
+  <div class="sec-tabs" id="secTabs" role="group" aria-label="디자인 케이스와 가죽 주문제작 나눠 보기"></div>
   <section class="filters" id="filters">
     <div class="group-tabs" id="groupTabs" role="tablist" aria-label="그룹 선택"></div>
     <div class="type-chips" id="typeChips" aria-label="케이스 종류 선택"></div>
@@ -239,7 +244,7 @@ body.modal-open{overflow:hidden}
         </div>
       </div>
       <div class="field">
-        <label for="designInput">디자인·상품명 검색</label>
+        <label for="designInput" id="designLabel">디자인·상품명 검색</label>
         <div class="combo">
           <input id="designInput" type="search" placeholder="예: 댕댕이, 행운, 겨울, 고양이" autocomplete="off" enterkeyhint="search">
           <button class="clear hidden" id="designClear" type="button" aria-label="디자인 검색 지우기">×</button>
@@ -320,27 +325,55 @@ body.modal-open{overflow:hidden}
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
   function norm(s){ return String(s).toLowerCase().replace(/\s+/g, '').replace(/iphone/g, '아이폰').replace(/galaxy/g, '갤럭시').replace(/프맥/g, '프로맥스').replace(/갤럭시(플립|폴드)/g, '갤럭시z$1').replace(/edge/g, '엣지').replace(/ultra/g, '울트라').replace(/pro/g, '프로').replace(/max/g, '맥스').replace(/plus/g, '플러스').replace(/mini/g, '미니').replace(/fold/g, '폴드').replace(/flip/g, '플립').replace(/\+/g, '플러스'); }
 
+  function secOf(p){ return p.leather ? 'leather' : 'case'; }
   var products = C.products;
   var byId = {};
   products.forEach(function(p){ byId[p.id] = p; });
 
-  var modelCount = {};
-  products.forEach(function(p){ var seen = {}; p.models.forEach(function(m){ m.tags.forEach(function(t){ if(!seen[t] && !m.soldout){ seen[t] = 1; modelCount[t] = (modelCount[t] || 0) + 1; } }); }); });
+  var modelCount = {}, SEC = { 'case': {}, leather: {} };
+  products.forEach(function(p){ modelCount = SEC[secOf(p)]; var seen = {}; p.models.forEach(function(m){ m.tags.forEach(function(t){ if(!seen[t] && !m.soldout){ seen[t] = 1; modelCount[t] = (modelCount[t] || 0) + 1; } }); }); });
   var canonByNorm = {};
   C.models.forEach(function(m){ canonByNorm[norm(m)] = m; });
 
-  var state = { group: 'all', type: null, model: '', design: '' };
+  var state = { sec: 'case', group: 'all', type: null, model: '', design: '' };
 
   /* ---------- header count ---------- */
-  $('#heroCount').textContent = '상품 ' + C.meta.productCount + '종 · 기종 ' + C.meta.modelCount + '종';
+  function secList(){ return products.filter(function(p){ return secOf(p) === state.sec; }); }
+  function secCount(s){ return products.filter(function(p){ return secOf(p) === s; }).length; }
+  $('#heroCount').textContent = '디자인 케이스 ' + secCount('case') + '종, 가죽 ' + secCount('leather') + '종';
+
+  /* ---------- 디자인 케이스 / 가죽 주문제작 ---------- */
+  function renderSec(){
+    var L = state.sec === 'leather';
+    $('#secTabs').innerHTML = [['case', '디자인 케이스', '하드·맥세이프·범퍼'], ['leather', '가죽 주문제작', '천연 소가죽 맞춤 제작']].map(function(x){
+      return '<button type="button" data-sec="' + x[0] + '" aria-pressed="' + (state.sec === x[0]) + '">' + x[1] + ' ' + secCount(x[0]) + '종<small>' + x[2] + '</small></button>';
+    }).join('');
+    $all('button', $('#secTabs')).forEach(function(b){ b.addEventListener('click', function(){
+      setSec(b.getAttribute('data-sec'));
+      history.replaceState(null, '', location.pathname + location.search + secHash());
+      $('#secTabs [data-sec="' + state.sec + '"]').focus({ preventScroll: true });
+    }); });
+    $('#groupTabs').classList.toggle('hidden', L);
+    $('#designLabel').textContent = L ? '색상·상품명 검색' : '디자인·상품명 검색';
+    $('#designInput').placeholder = L ? '예: 레드, 크로커, 홀로그램' : '예: 댕댕이, 행운, 겨울, 고양이';
+    modelCount = SEC[state.sec];
+  }
+  function secHash(){ return state.sec === 'leather' ? '#leather' : ''; }
+  /* 기종 검색어는 탭을 바꿔도 남기고, 디자인 검색어와 종류 선택은 비움 */
+  function setSec(s){
+    if(state.sec !== s){ state.group = 'all'; state.type = null; state.design = ''; $('#designInput').value = ''; $('#designClear').classList.add('hidden'); }
+    state.sec = s;
+    renderSec(); renderGroupTabs(); renderTypeChips(); applyFilter();
+  }
 
   /* ---------- group tabs ---------- */
   var groupTabs = $('#groupTabs');
   function renderGroupTabs(){
     var html = '';
-    var all = products.length;
+    var all = secList().length;
     html += '<button class="gtab' + (state.group === 'all' ? ' active' : '') + '" data-group="all" type="button">전체<span class="n">' + all + '</span></button>';
     C.groups.forEach(function(g){
+      if(g.id === 'g3') return;
       var n = products.filter(function(p){ return p.group === g.id; }).length;
       html += '<button class="gtab' + (state.group === g.id ? ' active' : '') + '" data-group="' + esc(g.id) + '" type="button">' + esc(g.name) + '<span class="n">' + n + '</span></button>';
     });
@@ -360,8 +393,8 @@ body.modal-open{overflow:hidden}
   /* ---------- type chips ---------- */
   var typeChips = $('#typeChips');
   function renderTypeChips(){
-    var list = C.types.filter(function(t){ return state.group === 'all' || t.group === state.group; });
-    var html = '<button class="tchip' + (!state.type ? ' active' : '') + '" data-type="" type="button">전체 종류<span class="n">' + (state.group === 'all' ? products.length : list.reduce(function(a,t){return a + t.count;},0)) + '</span></button>';
+    var list = C.types.filter(function(t){ return (t.group === 'g3') === (state.sec === 'leather') && (state.group === 'all' || t.group === state.group); });
+    var html = '<button class="tchip' + (!state.type ? ' active' : '') + '" data-type="" type="button">전체 종류<span class="n">' + list.reduce(function(a,t){return a + t.count;},0) + '</span></button>';
     list.forEach(function(t){
       html += '<button class="tchip' + (state.type === t.name ? ' active' : '') + '" data-type="' + esc(t.name) + '" type="button">' + esc(t.name) + '<span class="n">' + t.count + '</span></button>';
     });
@@ -391,7 +424,7 @@ body.modal-open{overflow:hidden}
       el.innerHTML =
         '<div class="thumb">' +
           '<img loading="lazy" decoding="async" src="' + esc(p.thumb) + '" alt="' + esc(p.name) + '" onerror="this.classList.add(\'img-err\')">' +
-          '<span class="type-badge">' + esc(p.leather ? '가죽 · ' + p.leather.badge : p.type) + '</span>' +
+          '<span class="type-badge">' + esc(p.leather ? p.leather.badge : p.type) + '</span>' +
         '</div>' +
         '<div class="card-body">' +
           '<h3 class="card-name">' + esc(p.name) + '</h3>' +
@@ -409,6 +442,7 @@ body.modal-open{overflow:hidden}
 
   /* ---------- filter ---------- */
   function matchProduct(p){
+    if(secOf(p) !== state.sec) return false;
     if(state.group !== 'all' && p.group !== state.group) return false;
     if(state.type && p.type !== state.type) return false;
     var q = norm(state.model);
@@ -440,7 +474,7 @@ body.modal-open{overflow:hidden}
       if(ok){ n++; visible[p.id] = 1; }
     });
     $('#empty').classList.toggle('hidden', n !== 0);
-    $('#emptyMsg').textContent = state.group === 'g3' && /플립/.test(norm(state.model)) ? '가죽 케이스는 Z플립이 제작 목록에 없습니다. 카카오톡이나 전화로 문의해 주세요.' : '조건에 맞는 케이스가 없습니다. 기종명을 짧게 입력해 보시거나 카카오톡·전화로 문의해 주세요.';
+    $('#emptyMsg').textContent = state.sec === 'leather' && /플립/.test(norm(state.model)) ? '가죽 케이스는 Z플립이 제작 목록에 없습니다. 카카오톡이나 전화로 문의해 주세요.' : '조건에 맞는 케이스가 없습니다. 기종명을 짧게 입력해 보시거나 카카오톡·전화로 문의해 주세요.';
 
     /* result sentence */
     var parts = [];
@@ -455,7 +489,7 @@ body.modal-open{overflow:hidden}
     }
     if(state.design) parts.push('검색어 <b>' + esc(state.design) + '</b>');
     var txt = parts.length ? parts.join(' · ') + ' → ' : '';
-    $('#resultCount').innerHTML = txt + '<b>' + n + '</b>개 상품' + (n === products.length ? ' 전체' : '');
+    $('#resultCount').innerHTML = txt + '<b>' + n + '</b>개 상품' + (n === secCount(state.sec) ? ' 전체' : '');
     $('#resetBtn').classList.toggle('hidden', !(state.group !== 'all' || state.type || state.model || state.design));
   }
 
@@ -477,7 +511,7 @@ body.modal-open{overflow:hidden}
     var q = modelInput.value.trim();
     if(!q){ modelSuggest.classList.add('hidden'); modelSuggest.innerHTML = ''; sugItems = []; return; }
     var nq = norm(q);
-    var list = C.models.filter(function(m){ return norm(m).indexOf(nq) !== -1; }).slice(0, 30);
+    var list = C.models.filter(function(m){ return modelCount[m] && norm(m).indexOf(nq) !== -1; }).slice(0, 30);
     if(!list.length){
       modelSuggest.innerHTML = '<div class="empty-s">일치하는 기종이 없습니다. 입력한 그대로 포함 검색합니다.</div>';
       modelSuggest.classList.remove('hidden'); sugItems = []; return;
@@ -843,11 +877,13 @@ body.modal-open{overflow:hidden}
   function closeModal(){
     if(history.state && history.state.modal){ history.back(); return; }
     hideModal();
-    if(location.hash) history.replaceState(null, '', location.pathname + location.search);
+    if(location.hash) history.replaceState(null, '', location.pathname + location.search + secHash());
   }
   window.addEventListener('popstate', function(){
     var m = location.hash.match(/^#p(L?\d+)$/);
-    if(m && byId[m[1]]) openModal(m[1], true); else if(!modal.classList.contains('hidden')) hideModal();
+    if(m && byId[m[1]]){ setSec(secOf(byId[m[1]])); openModal(m[1], true); return; }
+    if(location.hash === '#leather') setSec('leather');
+    if(!modal.classList.contains('hidden')) hideModal();
   });
   var lastFocus = null;
   function hideModal(){
@@ -864,8 +900,8 @@ body.modal-open{overflow:hidden}
   renderTypeChips();
   renderGrid();
   applyFilter();
-  if(location.hash === '#leather'){ state.group = 'g3'; renderGroupTabs(); renderTypeChips(); applyFilter(); }
   var first = location.hash.match(/^#p(L?\d+)$/);
+  setSec(location.hash === '#leather' || (first && first[1].charAt(0) === 'L') ? 'leather' : 'case');
   if(first && byId[first[1]]) openModal(first[1], true);
 })();
 </script>
